@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Yordam | Kuryer App</title>
+    
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../../common/css/layouts.css">
+    <link rel="stylesheet" href="../css/courier.css">
+
+    <style>
+        /* WhatsApp uslubidagi fon */
+        body { 
+            background-color: #e5ddd5; 
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        /* Tepa qism (Header) */
+        .support-header {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0;
+            width: 100%;
+            z-index: 100;
+            background: #fff; 
+            height: 60px; 
+            padding: 0 15px;
+            display: flex; 
+            align-items: center; 
+            gap: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            padding: 0 5px;
+            cursor: pointer;
+            color: #3b82f6;
+        }
+
+        .header-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3b82f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .header-info h3 {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #0f172a;
+        }
+
+        .header-info p {
+            font-size: 0.7rem;
+            color: #22c55e;
+        }
+
+        .chat-container {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #e5ddd5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: #fff;
+            padding: 10px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .chat-header:active {
+            background: #f8fafc;
+        }
+
+        .chat-header-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3b82f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .chat-header-info {
+            flex: 1;
+        }
+
+        .chat-header-info h3 {
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 2px;
+            font-size: 0.95rem;
+        }
+
+        .chat-header-info p {
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+
+        .messages-area {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Xabarlar */
+        .message {
+            max-width: 85%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            position: relative;
+            line-height: 1.4;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            word-wrap: break-word;
+        }
+
+        /* Kuryer xabari (O'ng taraf - Yashil) */
+        .message.courier {
+            align-self: flex-end;
+            background: #dcf8c6; 
+            color: #111;
+            border-bottom-right-radius: 2px;
+        }
+
+        /* Admin xabari (Chap taraf - Oq) */
+        .message.admin {
+            align-self: flex-start;
+            background: #fff;
+            color: #111;
+            border-bottom-left-radius: 2px;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 3px;
+            font-size: 0.7rem;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            color: #3b82f6;
+        }
+
+        .msg-time {
+            font-size: 0.6rem; 
+            color: #999;
+            text-align: right; 
+            margin-top: 2px; 
+            display: block;
+        }
+
+        /* Yozish joyi */
+        .chat-input-area {
+            background: #fff;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .chat-input {
+            flex: 1; 
+            padding: 10px 15px; 
+            border-radius: 25px; 
+            border: 1px solid #e2e8f0;
+            outline: none; 
+            font-size: 0.9rem; 
+            background: #f8fafc;
+        }
+
+        .chat-input:focus {
+            border-color: #3b82f6;
+            background: white;
+        }
+
+        .send-btn {
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%;
+            background: #3b82f6; 
+            color: white;
+            border: none; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-size: 1.1rem; 
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .send-btn:hover {
+            background: #2563eb;
+            transform: scale(1.05);
+        }
+
+        .send-btn:active { 
+            transform: scale(0.95); 
+        }
+
+        .empty-state {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Profil modal */
+        .profile-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 300px;
+            width: 90%;
+            padding: 25px;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .profile-avatar-large {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .profile-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 5px;
+            color: #0f172a;
+        }
+
+        .profile-role {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Kuryer tekshirish
+        if (localStorage.getItem('role') !== 'courier') {
+            window.location.replace('../../auth/html/login.html');
+        }
+    </script>
+
+    <!-- SIDEBAR (kuryer uchun) -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <!-- Header -->
+        <header class="support-header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <div class="header-avatar" id="header-avatar">👥</div>
+            <div class="header-info">
+                <h3 id="header-title">Adminlar bilan chat</h3>
+                <p id="header-status">Online</p>
+            </div>
+            <div class="header-actions">
+                <button onclick="refreshChat()" title="Yangilash">🔄</button>
+            </div>
+        </header>
+
+        <!-- Chat konteyneri -->
+        <div class="chat-container">
+            <div class="chat-header" onclick="showChatProfile()">
+                <div class="chat-header-avatar" id="chat-avatar">👥</div>
+                <div class="chat-header-info">
+                    <h3 id="chat-name">Adminlar</h3>
+                    <p id="chat-status">5 admin</p>
+                </div>
+            </div>
+
+            <div class="messages-area" id="messages-area">
+                <!-- Xabarlar JS orqali yuklanadi -->
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="msg-input" class="chat-input" placeholder="Xabar yozing...">
+                <button class="send-btn" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- COMMON JS -->
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/config/roles.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    <!-- <script src="../../common/js/ui/layout.js"></script> -->
+    <script src="../../common/js/ui/toast.js"></script>
+
+    <!-- PAGE JS -->
+    <script src="../js/support.js"></script>
+
+    <script>
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

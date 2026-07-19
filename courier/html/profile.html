@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Profil | Kuryer App</title>
+    
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../css/courier.css">
+
+    <style>
+        /* Profil boshi */
+        .profile-header {
+            background: #fff; padding: 2rem 1rem;
+            text-align: center; border-radius: 0 0 24px 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            margin-bottom: 1rem;
+        }
+
+        .avatar-large {
+            width: 80px; height: 80px; background: var(--primary-color);
+            color: white; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 2rem; font-weight: 700; margin: 0 auto 10px auto;
+            border: 4px solid #eff6ff;
+        }
+
+        /* Statistika qatori */
+        .profile-stats {
+            display: flex; justify-content: center; gap: 20px;
+            margin-top: 15px;
+        }
+        .p-stat-item { text-align: center; }
+        .p-stat-val { font-weight: 700; font-size: 1.1rem; color: #1e293b; }
+        .p-stat-lbl { font-size: 0.75rem; color: #64748b; }
+
+        /* Sozlamalar menyusi */
+        .settings-group {
+            background: #fff; margin: 0 1rem 1rem 1rem;
+            border-radius: 16px; padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        
+        .settings-title {
+            font-size: 0.85rem; font-weight: 700; color: #94a3b8;
+            margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        /* Karta Inputi */
+        .card-input-box {
+            background: #f8fafc; border: 1px solid #e2e8f0;
+            border-radius: 12px; padding: 10px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .card-icon { font-size: 1.5rem; }
+        .c-input { 
+            background: transparent; border: none; width: 100%; 
+            font-size: 1rem; font-weight: 600; color: #334155; outline: none; 
+        }
+
+        /* Menyular */
+        .menu-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 0; border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+        }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-label { display: flex; align-items: center; gap: 10px; color: #1e293b; font-weight: 500; }
+        
+        .btn-logout {
+            color: #ef4444; font-weight: 600; width: 100%;
+            background: #fef2f2; padding: 15px; border-radius: 12px;
+            border: none; margin-top: 10px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-header">
+        <div class="avatar-large" id="profile-avatar">A</div>
+        
+        <h2 id="profile-name" style="font-size: 1.25rem; font-weight: 700; margin-bottom: 5px;">Yuklanmoqda...</h2>
+        
+        <div id="profile-phone" style="color: #64748b; font-size: 0.9rem;">+998 -- --- -- --</div>
+        
+        <div class="profile-stats">
+            <div class="p-stat-item">
+                <div class="p-stat-val" id="profile-age">--</div>
+                <div class="p-stat-lbl">Yosh</div>
+            </div>
+            <div class="p-stat-item">
+                <div class="p-stat-val">4.9 ⭐</div>
+                <div class="p-stat-lbl">Reyting</div>
+            </div>
+            <div class="p-stat-item">
+                <div class="p-stat-val">124</div>
+                <div class="p-stat-lbl">Buyurtmalar</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="settings-group">
+        <div class="settings-title">Moliya</div>
+        
+        <div style="margin-bottom: 10px;">
+            <label style="font-size: 0.8rem; color: #64748b; margin-bottom: 5px; display: block;">Asosiy karta raqami</label>
+            <div class="card-input-box">
+                <span class="card-icon">💳</span>
+                <input type="text" id="card-number" class="c-input" placeholder="8600 0000 0000 0000" maxlength="19">
+            </div>
+        </div>
+        
+        <button id="save-card-btn" class="btn btn-primary w-full" style="padding: 10px; font-size: 0.9rem;" onclick="saveCard()">
+            Kartani saqlash
+        </button>
+    </div>
+
+    <div class="settings-group">
+        <div class="settings-title">Ilova</div>
+        
+        <div class="menu-item" onclick="alert('Til o\'zgartirish oynasi ochiladi')">
+            <div class="menu-label">🌍 Ilova tili</div>
+            <div style="color: #64748b; font-size: 0.9rem;">O'zbekcha ></div>
+        </div>
+        
+        <div class="menu-item" onclick="window.location.href='support.html'">
+            <div class="menu-label">🎧 Yordam xizmati</div>
+            <div style="color: #64748b;">></div>
+        </div>
+    </div>
+
+    <div style="padding: 0 1rem;">
+        <button class="btn-logout" onclick="logout()">Profildan chiqish</button>
+        <div style="text-align: center; margin-top: 10px; color: #cbd5e1; font-size: 0.75rem;">Versiya 1.0.0</div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">🏠</span><span>Asosiy</span>
+        </a>
+        <a href="jobs.html" class="nav-item">
+            <span class="nav-icon">📋</span><span>Buyurtmalar</span>
+        </a>
+        <a href="earnings.html" class="nav-item">
+            <span class="nav-icon">💰</span><span>Balans</span>
+        </a>
+        <a href="profile.html" class="nav-item active">
+            <span class="nav-icon">👤</span><span>Profil</span>
+        </a>
+    </nav>
+
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    
+    <script src="../js/profile.js"></script>
+
+</body>
+</html>

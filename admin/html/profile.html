@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Mening Profilim | AzLogistik</title>
+
+    <!-- COMMON CSS -->
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../../common/css/layouts.css">
+    <link rel="stylesheet" href="../../common/css/components.css">
+
+    <!-- ADMIN CSS -->
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <style>
+        .profile-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        
+        .profile-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+            z-index: 1;
+        }
+
+        .profile-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 5px solid white;
+            position: relative;
+            z-index: 2;
+            margin: 0 auto 10px;
+            background: #fff;
+            object-fit: cover;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-top: 5px;
+        }
+
+        .profile-role {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        /* Ishlangan pul uchun alohida hover effekti */
+        .stat-box.revenue-box:hover {
+            border-color: #22c55e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.15);
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 8px;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            color: #64748b;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .settings-link {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .settings-link a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.2s;
+        }
+
+        .settings-link a:hover {
+            background: #eff6ff;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <div id="sidebar-container"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOPBAR -->
+        <div id="topbar-container"></div>
+
+        <div class="content-wrapper">
+            <div class="profile-card">
+                <!-- Avatar -->
+                <img id="view-avatar" src="../../common/assets/img/placeholders/user.png" class="profile-avatar" alt="Profile photo">
+                
+                <!-- Ism familiya -->
+                <h1 id="view-name" class="profile-name">Admin User</h1>
+                
+                <!-- Role -->
+                <span class="profile-role" id="view-role">ADMINISTRATOR</span>
+
+                <!-- Kontakt ma'lumotlari -->
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📞</span>
+                        <span id="view-phone">+998 90 123 45 67</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>✈️</span>
+                        <span id="view-telegram">@username</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span id="view-email">admin@azlogistik.uz</span>
+                    </div>
+                </div>
+
+                <!-- Statistika -->
+                <div class="info-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">Jami buyurtmalar</div>
+                        <div class="stat-number" id="stat-orders">0</div>
+                    </div>
+                    
+                    <!-- Ishlangan pul - payment sahifasiga o'tadi -->
+                    <div class="stat-box revenue-box" onclick="window.location.href='payments.html'" title="To'lovlar sahifasiga o'tish">
+                        <div class="stat-label">Ishlangan pul</div>
+                        <div class="stat-number" id="stat-money" style="color: #22c55e;">0 so'm</div>
+                        <div style="font-size: 0.7rem; color: #94a3b8; margin-top: 5px;">💰 batafsil</div>
+                    </div>
+                    
+                    <div class="stat-box">
+                        <div class="stat-label">Tizimdagi vaqt</div>
+                        <div class="stat-number" id="stat-days">0 kun</div>
+                    </div>
+                </div>
+
+                <!-- Sozlamalarga link -->
+                <div class="settings-link">
+                    <a href="settings.html">
+                        <span>⚙️</span> Profilni tahrirlash
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- COMMON JS -->
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/config/roles.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    <script src="../../common/js/ui/layout.js"></script>
+    <script src="../../common/js/ui/topbar.js"></script>
+
+    <!-- PAGE JS -->
+    <script src="../js/profile.js"></script>
+</body>
+</html>

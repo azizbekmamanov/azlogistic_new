@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mijozlar | Logistics Pro</title>
+    
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../../common/css/layouts.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <main class="main-content">
+        <div class="content-wrapper">
+            
+            <div class="d-flex justify-between items-center mb-4">
+                <h2 style="font-size: 1.5rem; font-weight: 700;">Mijozlar bazasi</h2>
+                <button class="btn btn-primary" onclick="alert('Yangi mijoz qo\'shish hozircha o\'chirilgan')">
+                    + Mijoz qo'shish
+                </button>
+            </div>
+
+            <div class="card mb-4" style="padding: 1rem;">
+                <div class="d-flex" style="gap: 1rem;">
+                    <div style="flex: 1;">
+                        <input type="text" id="search-input" class="form-control" placeholder="Ism, Telefon yoki Kompaniya bo'yicha qidirish...">
+                    </div>
+                    <select id="role-filter" class="form-control" style="width: 200px;">
+                        <option value="all">Barchasi</option>
+                        <option value="active">🟢 Faol</option>
+                        <option value="blocked">🔴 Bloklangan</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Mijoz Ismi</th>
+                            <th>Telefon</th>
+                            <th>Manzil / Kompaniya</th>
+                            <th>Buyurtmalar</th>
+                            <th>Ro'yxatdan o'tgan</th>
+                            <th>Holat</th>
+                            <th style="text-align: right;">Amallar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-list">
+                        <tr><td colspan="7" class="text-center p-4">Yuklanmoqda...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/config/roles.js"></script>
+    <script src="../../common/js/core/api.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    <script src="../../common/js/core/guard.js"></script>
+    <script src="../../common/js/ui/layout.js"></script>
+    <script src="../../common/js/ui/topbar.js"></script>
+    
+    <script src="../js/users.js"></script>
+
+</body>
+</html>

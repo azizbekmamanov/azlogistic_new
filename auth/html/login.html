@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish | Logistics Pro</title>
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+
+    <style>
+        body {
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: sans-serif;
+        }
+
+        .login-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            background: #f8fafc;
+            box-sizing: border-box;
+        }
+
+        .auth-input:focus {
+            border-color: var(--primary-color);
+            background: #fff;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #1e40af;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <h1 style="color: #2563eb; font-weight: 800; font-size: 2rem; margin-bottom: 10px;">Logistics Pro</h1>
+        <p style="color: #64748b; margin-bottom: 25px;">Tizimga kirish</p>
+
+        <form onsubmit="handleLogin(event)">
+            <input type="text" id="login-phone" class="auth-input" required>
+
+            <input type="password" id="login-password" class="auth-input" required>
+
+            <button type="submit" class="btn-primary">Kirish</button>
+        </form>
+
+        <div style="margin-top: 20px; font-size: 0.9rem; color: #64748b;">
+            Hisobingiz yo'qmi? <a href="register.html"
+                style="color: #2563eb; font-weight: 600; text-decoration: none;">Ro'yxatdan o'tish</a>
+        </div>
+    </div>
+
+    <script src="../../common/js/core/auth.js"></script>
+    <script src="../js/login.js"></script>
+
+</body>
+
+</html>

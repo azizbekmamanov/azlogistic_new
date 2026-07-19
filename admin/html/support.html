@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Yordam | Admin</title>
+    
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../../common/css/layouts.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <style>
+        /* WhatsApp uslubidagi fon */
+        body { 
+            background-color: #e5ddd5; 
+            overflow: hidden;
+        }
+        
+        /* Tepa qism (Header) */
+        .support-header {
+            position: fixed; 
+            top: 0; 
+            left: 260px; 
+            right: 0;
+            width: calc(100% - 260px);
+            z-index: 100;
+            background: #fff; 
+            height: 70px; 
+            padding: 0 20px;
+            display: flex; 
+            align-items: center; 
+            gap: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Chatlar ro'yxati */
+        .chats-sidebar {
+            position: fixed;
+            top: 70px;
+            left: 260px;
+            width: 350px;
+            bottom: 0;
+            background: #fff;
+            border-right: 1px solid #e2e8f0;
+            overflow-y: auto;
+            z-index: 90;
+        }
+
+        .chat-group-header {
+            padding: 15px 20px 5px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chat-item:hover {
+            background: #f8fafc;
+        }
+
+        .chat-item.active {
+            background: #e6f2ff;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .chat-item.group-chat {
+            background: #f0f9ff;
+        }
+
+        .chat-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #3b82f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .chat-avatar.group {
+            background: #8b5cf6;
+        }
+
+        .chat-avatar.super {
+            background: #dc2626;
+        }
+
+        .chat-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .chat-name {
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-name span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chat-last-msg {
+            font-size: 0.8rem;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chat-time {
+            font-size: 0.65rem;
+            color: #94a3b8;
+            margin-left: 5px;
+        }
+
+        .unread-badge {
+            background: #3b82f6;
+            color: white;
+            border-radius: 50%;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 5px;
+        }
+
+        /* Chat konteyneri */
+        .chat-container {
+            position: fixed;
+            top: 70px;
+            left: 610px;
+            right: 0;
+            bottom: 0;
+            background-color: #e5ddd5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: #fff;
+            padding: 12px 25px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .chat-header-info h3 {
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 2px;
+            font-size: 1rem;
+        }
+
+        .chat-header-info p {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .chat-header-info p.online {
+            color: #22c55e;
+        }
+
+        .chat-members {
+            font-size: 0.7rem;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .messages-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Xabarlar */
+        .message {
+            max-width: 65%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            position: relative;
+            line-height: 1.4;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            word-wrap: break-word;
+        }
+
+        /* Kuryer xabari (O'ng taraf - Yashil) */
+        .message.courier {
+            align-self: flex-end;
+            background: #dcf8c6; 
+            color: #111;
+            border-bottom-right-radius: 2px;
+        }
+
+        /* Admin xabari (Chap taraf - Oq) */
+        .message.admin {
+            align-self: flex-start;
+            background: #fff;
+            color: #111;
+            border-bottom-left-radius: 2px;
+        }
+
+        /* Super Admin xabari (Binafsha) */
+        .message.super {
+            align-self: flex-start;
+            background: #f3e8ff;
+            color: #111;
+            border-bottom-left-radius: 2px;
+            border-left: 3px solid #8b5cf6;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 3px;
+            font-size: 0.7rem;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            color: #3b82f6;
+        }
+
+        .message-sender.super {
+            color: #8b5cf6;
+        }
+
+        .msg-time {
+            font-size: 0.6rem; 
+            color: #999;
+            text-align: right; 
+            margin-top: 2px; 
+            display: block;
+        }
+
+        /* Yozish joyi */
+        .chat-input-area {
+            background: #fff;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .chat-input {
+            flex: 1; 
+            padding: 10px 15px; 
+            border-radius: 25px; 
+            border: 1px solid #e2e8f0;
+            outline: none; 
+            font-size: 0.9rem; 
+            background: #f8fafc;
+        }
+
+        .chat-input:focus {
+            border-color: #3b82f6;
+            background: white;
+        }
+
+        .send-btn {
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%;
+            background: #3b82f6; 
+            color: white;
+            border: none; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-size: 1.1rem; 
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .send-btn:hover {
+            background: #2563eb;
+            transform: scale(1.05);
+        }
+
+        .send-btn:active { 
+            transform: scale(0.95); 
+        }
+
+        .empty-state {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .support-header {
+                left: 0;
+                width: 100%;
+            }
+            .chats-sidebar {
+                display: none;
+            }
+            .chat-container {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Admin tekshirish
+        if (localStorage.getItem('role') !== 'admin' && localStorage.getItem('role') !== 'sa') {
+            window.location.replace('../../auth/html/login.html');
+        }
+    </script>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content" style="margin-left: 260px;">
+        <!-- Header -->
+        <header class="support-header">
+            <div style="width: 45px; height: 45px; background: #3b82f6; border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">💬</div>
+            <div style="flex: 1;">
+                <div style="font-weight: 700; font-size: 1.1rem;">Markaziy chat</div>
+                <div style="font-size: 0.8rem; color: #64748b;">Barcha xabarlar bir joyda</div>
+            </div>
+            <button onclick="refreshChats()" style="background: none; border: none; font-size: 1.2rem; cursor: pointer;">🔄</button>
+        </header>
+
+        <!-- Chatlar ro'yxati -->
+        <div class="chats-sidebar" id="chats-list">
+            <!-- JS orqali yuklanadi -->
+            <div class="empty-state" style="padding: 30px;">
+                Yuklanmoqda...
+            </div>
+        </div>
+
+        <!-- Chat konteyneri -->
+        <div class="chat-container" id="chat-container">
+            <div class="chat-header" id="chat-header" style="display: none;">
+                <div class="chat-avatar" id="current-chat-avatar">👤</div>
+                <div class="chat-header-info">
+                    <h3 id="current-chat-name">Chat nomi</h3>
+                    <p id="current-chat-status" class="online">2 admin, 5 kuryer online</p>
+                    <div class="chat-members" id="chat-members">
+                        <span>👥 12 a'zo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="messages-area" id="messages-area">
+                <!-- Xabarlar JS orqali yuklanadi -->
+                <div class="empty-state">
+                    <div>
+                        <div style="font-size: 3rem; margin-bottom: 10px;">💬</div>
+                        <p>Chatni boshlash uchun chatni tanlang</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area" id="chat-input-area" style="display: none;">
+                <input type="text" id="msg-input" class="chat-input" placeholder="Xabar yozing...">
+                <button class="send-btn" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- COMMON JS -->
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/config/roles.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    <script src="../../common/js/ui/layout.js"></script>
+    <script src="../../common/js/ui/toast.js"></script>
+
+    <!-- PAGE JS -->
+    <script src="../js/support.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bosh sahifa | AzLogistic</title>
+
+  <!-- COMMON CSS -->
+  <link rel="stylesheet" href="../../common/css/reset.css">
+  <link rel="stylesheet" href="../../common/css/tokens.css">
+  <link rel="stylesheet" href="../../common/css/base.css">
+  
+  <!-- CLIENT CSS -->
+  <link rel="stylesheet" href="../css/client.css">
+</head>
+<body class="client">
+
+  <!-- Mobile Header (TO'G'RILANGAN) -->
+  <header class="client-header">
+    <div class="greeting">
+      <h1>Assalomu alaykum 👋</h1>
+      <p id="user-name">Azizbek Rahimov</p>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="window.location.href='notifications.html'" aria-label="Bildirishnomalar">
+        <span>🔔</span>
+      </button>
+      <button class="icon-btn" onclick="window.location.href='settings.html'" aria-label="Sozlamalar">
+        <span>⚙️</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="client-content">
+    
+    <!-- Statistics -->
+    <div class="client-stats-grid">
+      <div class="client-stat-card" onclick="window.location.href='orders.html'">
+        <div class="client-stat-icon blue">📦</div>
+        <div class="client-stat-value" id="stat-total-orders">12</div>
+        <div class="client-stat-label">JAMI BUYURTMALAR</div>
+      </div>
+      <div class="client-stat-card" onclick="window.location.href='orders.html?status=active'">
+        <div class="client-stat-icon orange">🔄</div>
+        <div class="client-stat-value" id="stat-active-orders">1</div>
+        <div class="client-stat-label">FAOL</div>
+      </div>
+      <div class="client-stat-card" onclick="window.location.href='orders.html?status=completed'">
+        <div class="client-stat-icon green">✅</div>
+        <div class="client-stat-value" id="stat-completed-orders">9</div>
+        <div class="client-stat-label">YETKAZILGAN</div>
+      </div>
+      <div class="client-stat-card" onclick="window.location.href='payments.html'">
+        <div class="client-stat-icon purple">💰</div>
+        <div class="client-stat-value" id="stat-total-spent">450K</div>
+        <div class="client-stat-label">UMUMIY XARAJAT</div>
+      </div>
+    </div>
+
+    <!-- Active Order (if any) -->
+    <div id="active-order-section" style="display: none;">
+      <div class="client-active-order" onclick="window.location.href='tracking.html'">
+        <div class="order-header">
+          <span>⚡ Faol buyurtma</span>
+          <span class="client-badge client-badge-active" id="active-order-id">#ORD-1248</span>
+        </div>
+        
+        <div class="order-route">
+          <div class="route-line"></div>
+          <div class="route-point">
+            <div class="point-dot start"></div>
+            <div>
+              <div id="active-order-from" style="font-weight: 500;">Chilonzor 5, 17-uy</div>
+              <div style="font-size: 0.75rem; opacity: 0.7;">dan</div>
+            </div>
+          </div>
+          <div class="route-point">
+            <div class="point-dot end"></div>
+            <div>
+              <div id="active-order-to" style="font-weight: 500;">Yunusobod 19, 24-uy</div>
+              <div style="font-size: 0.75rem; opacity: 0.7;">ga</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="courier-info">
+          <div class="courier-avatar">🛵</div>
+          <div style="flex: 1;">
+            <div id="active-order-courier" style="font-weight: 500;">Azizbek</div>
+            <div style="font-size: 0.75rem; opacity: 0.7;">Kuryer</div>
+          </div>
+          <div style="text-align: right;">
+            <div id="active-order-time" style="font-weight: 500;">15 daqiqa</div>
+            <div style="font-size: 0.75rem; opacity: 0.7;">qoldi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Orders Section -->
+    <div class="client-section-header">
+      <h3>📋 So'nggi buyurtmalar</h3>
+      <a href="orders.html">Barchasini ko'rish →</a>
+    </div>
+
+    <!-- Recent Orders List -->
+    <div class="client-orders-list" id="recent-orders-list">
+      <!-- JS orqali to'ldiriladi -->
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="client-quick-actions">
+      <a href="new-order.html" class="btn btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 1rem;">
+        <span>➕</span> Yangi buyurtma
+      </a>
+      <a href="support.html" class="btn btn-outline" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 1rem;">
+        <span>💬</span> Yordam
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="client-bottom-nav">
+    <a href="index.html" class="client-nav-item active">
+      <span class="client-nav-icon">🏠</span>
+      <span>Bosh</span>
+    </a>
+    <a href="orders.html" class="client-nav-item">
+      <span class="client-nav-icon">📦</span>
+      <span>Buyurtmalar</span>
+    </a>
+    <a href="new-order.html" class="client-nav-item">
+      <span class="client-nav-icon">➕</span>
+      <span>Yangi</span>
+    </a>
+    <a href="support.html" class="client-nav-item">
+      <span class="client-nav-icon">💬</span>
+      <span>Yordam</span>
+    </a>
+    <a href="profile.html" class="client-nav-item">
+      <span class="client-nav-icon">👤</span>
+      <span>Profil</span>
+    </a>
+  </nav>
+
+  <!-- COMMON JS -->
+  <script src="../../common/js/config/env.js"></script>
+  <script src="../../common/js/config/roles.js"></script>
+  <script src="../../common/js/core/auth.js"></script>
+  <script src="../../common/js/ui/toast.js"></script>
+
+  <!-- CLIENT JS -->
+  <script src="../js/dashboard.js"></script>
+
+</body>
+</html>

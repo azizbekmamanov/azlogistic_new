@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Profil | AzLogistic</title>
+
+    <!-- COMMON CSS -->
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+
+    <!-- CLIENT CSS -->
+    <link rel="stylesheet" href="../css/client.css">
+</head>
+
+<body class="client">
+
+    <!-- Mobile Header -->
+    <header class="client-header">
+        <div class="greeting">
+            <h1>Mening profilim</h1>
+            <p>Shaxsiy ma'lumotlar</p>
+        </div>
+        <div class="header-actions">
+            <button class="icon-btn" onclick="window.location.href='settings.html'" aria-label="Sozlamalar">
+                <span>⚙️</span>
+            </button>
+            <button class="icon-btn" onclick="window.location.href='notifications.html'">
+                <span>🔔</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="client-profile-page">
+
+        <!-- Success Message (hidden by default) -->
+        <div id="success-message" class="client-success-message" style="display: none;">
+            <span>✅</span> Ma'lumotlar muvaffaqiyatli yangilandi!
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="client-profile-stats">
+            <div class="client-stat-item">
+                <div class="client-stat-value" id="stat-orders">12</div>
+                <div class="client-stat-label">Buyurtmalar</div>
+            </div>
+            <div class="client-stat-item">
+                <div class="client-stat-value" id="stat-spent">450K</div>
+                <div class="client-stat-label">Xarajat</div>
+            </div>
+            <div class="client-stat-item">
+                <div class="client-stat-value" id="stat-days">124</div>
+                <div class="client-stat-label">Kun</div>
+            </div>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="client-profile-card">
+
+            <!-- Avatar Section -->
+            <div class="client-avatar-section">
+                <div class="client-avatar-large" id="profile-avatar">A</div>
+                <div class="client-avatar-actions">
+                    <button class="btn btn-outline btn-sm" id="change-avatar-btn" style="width: 100%;">
+                        📷 Rasmni o'zgartirish
+                    </button>
+                    <div class="client-avatar-note">JPG yoki PNG. Max 2MB</div>
+                    <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+                </div>
+            </div>
+
+            <!-- Profile Form -->
+            <form id="profile-form">
+
+                <!-- Ism va Familiya -->
+                <div class="client-form-grid">
+                    <div class="client-form-group">
+                        <label for="first-name">Ism</label>
+                        <input type="text" id="first-name" class="client-form-control" placeholder="Ismingiz" required>
+                    </div>
+                    <div class="client-form-group">
+                        <label for="last-name">Familiya</label>
+                        <input type="text" id="last-name" class="client-form-control" placeholder="Familiyangiz"
+                            required>
+                    </div>
+                </div>
+
+                <!-- Email (disabled) -->
+                <div class="client-form-group">
+                    <label for="email">📧 Email manzil</label>
+                    <input type="email" id="email" class="client-form-control" value="client@example.com" disabled>
+                    <div class="client-form-help">
+                        Emailni o'zgartirish uchun administratorga bog'laning.
+                    </div>
+                </div>
+
+                <!-- Telefon -->
+                <div class="client-form-group">
+                    <label for="phone">📞 Telefon raqam</label>
+                    <input type="tel" id="phone" class="client-form-control" placeholder="+998 90 123 45 67" required>
+                </div>
+
+                <!-- Password Change Toggle -->
+                <div class="client-password-section">
+                    <a href="settings.html#password-form" class="client-password-toggle" id="password-toggle">
+                        <span>🔐</span> Parolni o'zgartirish (Sozlamalarda)
+                    </a>
+
+                    <div class="client-password-fields" id="password-fields">
+                        <div class="client-form-group">
+                            <label for="current-password">Joriy parol</label>
+                            <input type="password" id="current-password" class="client-form-control"
+                                placeholder="••••••••">
+                        </div>
+                        <div class="client-form-group">
+                            <label for="new-password">Yangi parol</label>
+                            <input type="password" id="new-password" class="client-form-control" placeholder="••••••••">
+                            <div class="client-form-help">Kamida 8 belgi, 1 ta katta harf va 1 ta raqam</div>
+                        </div>
+                        <div class="client-form-group">
+                            <label for="confirm-password">Yangi parolni tasdiqlang</label>
+                            <input type="password" id="confirm-password" class="client-form-control"
+                                placeholder="••••••••">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="client-form-actions">
+                    <button type="button" class="btn-outline" onclick="window.location.href='index.html'">
+                        Bekor qilish
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        💾 Saqlash
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="client-bottom-nav">
+        <a href="index.html" class="client-nav-item">
+            <span class="client-nav-icon">🏠</span>
+            <span>Bosh</span>
+        </a>
+        <a href="orders.html" class="client-nav-item">
+            <span class="client-nav-icon">📦</span>
+            <span>Buyurtmalar</span>
+        </a>
+        <a href="new-order.html" class="client-nav-item">
+            <span class="client-nav-icon">➕</span>
+            <span>Yangi</span>
+        </a>
+        <a href="support.html" class="client-nav-item">
+            <span class="client-nav-icon">💬</span>
+            <span>Yordam</span>
+        </a>
+        <a href="profile.html" class="client-nav-item active">
+            <span class="client-nav-icon">👤</span>
+            <span>Profil</span>
+        </a>
+    </nav>
+
+    <!-- COMMON JS -->
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/config/roles.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    <script src="../../common/js/ui/toast.js"></script>
+
+    <!-- CLIENT JS -->
+    <script src="../js/profile.js"></script>
+
+</body>
+
+</html>

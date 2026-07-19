@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Buyurtmalarim | AzLogistic</title>
+
+    <!-- COMMON CSS -->
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+
+    <!-- CLIENT CSS -->
+    <link rel="stylesheet" href="../css/client.css">
+</head>
+
+<body class="client">
+
+    <!-- Mobile Header -->
+    <header class="client-header">
+        <div class="greeting">
+            <h1>Buyurtmalarim</h1>
+            <p>Barcha buyurtmalar tarixi</p>
+        </div>
+        <div class="header-actions">
+            <button class="icon-btn" onclick="window.location.href='notifications.html'">
+                <span>🔔</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="client-orders-page">
+
+        <!-- Header with New Order Button -->
+        <div class="client-orders-header">
+            <h2>📋 Buyurtmalar tarixi</h2>
+            <a href="new-order.html" class="btn btn-primary" style="display: flex; align-items: center; gap: 0.5rem;">
+                <span>➕</span> Yangi buyurtma
+            </a>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="client-orders-filter">
+            <input type="text" id="search-input" class="client-search-input"
+                placeholder="🔍 ID yoki manzil bo'yicha qidirish...">
+            <select id="status-filter" class="client-status-select">
+                <option value="all">Barcha holatlar</option>
+                <option value="new">🆕 Yangi</option>
+                <option value="active">🔄 Yo'lda</option>
+                <option value="completed">✅ Yetkazilgan</option>
+                <option value="cancelled">❌ Bekor qilingan</option>
+            </select>
+        </div>
+
+        <!-- Mobile View (Cards) -->
+        <div class="client-orders-list" id="orders-mobile-list">
+            <!-- JS orqali to'ldiriladi -->
+            <div class="client-orders-loading">Yuklanmoqda...</div>
+        </div>
+
+        <!-- Desktop View (Table) -->
+        <div class="client-orders-table-container">
+            <table class="client-orders-table">
+                <thead>
+                    <tr>
+                        <th>ID Raqam</th>
+                        <th>Sana</th>
+                        <th>Qayerdan</th>
+                        <th>Qayerga</th>
+                        <th>Narx</th>
+                        <th>Holat</th>
+                        <th style="text-align: right;">Amal</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-table-body">
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 2rem;">
+                            Yuklanmoqda...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="client-bottom-nav">
+        <a href="index.html" class="client-nav-item">
+            <span class="client-nav-icon">🏠</span>
+            <span>Bosh</span>
+        </a>
+        <a href="orders.html" class="client-nav-item active">
+            <span class="client-nav-icon">📦</span>
+            <span>Buyurtmalar</span>
+        </a>
+        <a href="new-order.html" class="client-nav-item">
+            <span class="client-nav-icon">➕</span>
+            <span>Yangi</span>
+        </a>
+        <a href="support.html" class="client-nav-item">
+            <span class="client-nav-icon">💬</span>
+            <span>Yordam</span>
+        </a>
+        <a href="profile.html" class="client-nav-item">
+            <span class="client-nav-icon">👤</span>
+            <span>Profil</span>
+        </a>
+    </nav>
+
+    <!-- COMMON JS -->
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/config/roles.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    <script src="../../common/js/ui/toast.js"></script>
+
+    <!-- CLIENT JS -->
+    <script src="../js/orders.js"></script>
+
+</body>
+
+</html>

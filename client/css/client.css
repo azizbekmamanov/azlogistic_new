@@ -1,0 +1,2993 @@
+/* ============================================
+   CLIENT PANEL - Mobile app uslubi
+   client/css/client.css
+   ============================================ */
+
+/* --- GLOBAL --- */
+:root {
+    --client-primary: #3b82f6;
+    --client-success: #22c55e;
+    --client-warning: #f59e0b;
+    --client-danger: #ef4444;
+    --client-text: #0f172a;
+    --client-text-light: #64748b;
+    --client-border: #f1f5f9;
+    --client-bg: #f5f7fa;
+    --client-card-bg: #ffffff;
+}
+
+body.client {
+    background-color: var(--client-bg);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    padding-bottom: 80px;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* --- MOBILE HEADER --- */
+.client-header {
+    background: var(--client-card-bg);
+    padding: 1rem 1.2rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.client-header .greeting h1 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--client-text);
+    margin-bottom: 4px;
+}
+
+.client-header .greeting p {
+    font-size: 0.85rem;
+    color: var(--client-text-light);
+    margin: 0;
+}
+
+.client-header .header-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.client-header .icon-btn {
+    background: #f8fafc;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.client-header .icon-btn:hover {
+    background: #f1f5f9;
+    transform: scale(1.05);
+}
+
+/* --- MAIN CONTENT --- */
+.client-content {
+    padding: 0 1rem;
+}
+
+/* --- STATISTIKA KARTALARI --- */
+.client-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.client-stat-card {
+    background: var(--client-card-bg);
+    border-radius: 16px;
+    padding: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    border: 1px solid var(--client-border);
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.client-stat-card:active {
+    transform: scale(0.98);
+    background: #f8fafc;
+}
+
+.client-stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.client-stat-icon.blue {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.client-stat-icon.orange {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.client-stat-icon.green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.client-stat-icon.purple {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.client-stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--client-text);
+    margin-bottom: 4px;
+}
+
+.client-stat-label {
+    font-size: 0.8rem;
+    color: var(--client-text-light);
+}
+
+/* --- FAQOL BUYURTMA KARTASI --- */
+.client-active-order {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.client-active-order::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.client-active-order .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.client-active-order .order-route {
+    margin: 1rem 0;
+    position: relative;
+    padding-left: 1rem;
+}
+
+.client-active-order .route-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.client-active-order .point-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-top: 4px;
+    position: relative;
+    z-index: 2;
+}
+
+.client-active-order .point-dot.start {
+    background: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+}
+
+.client-active-order .point-dot.end {
+    background: #f87171;
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2);
+}
+
+.client-active-order .route-line {
+    position: absolute;
+    left: 5px;
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    z-index: 1;
+}
+
+.client-active-order .courier-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.client-active-order .courier-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--client-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* --- SEKSIYON SARLAVHALARI --- */
+.client-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.client-section-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--client-text);
+    margin: 0;
+}
+
+.client-section-header a {
+    color: var(--client-primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* --- BUYURTMALAR RO'YXATI --- */
+.client-orders-list {
+    background: var(--client-card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--client-border);
+    margin-bottom: 1rem;
+}
+
+.client-order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--client-border);
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.client-order-item:last-child {
+    border-bottom: none;
+}
+
+.client-order-item:active {
+    background: #f8fafc;
+}
+
+.client-order-info h4 {
+    font-weight: 600;
+    color: var(--client-text);
+    margin: 0 0 4px 0;
+}
+
+.client-order-address {
+    font-size: 0.8rem;
+    color: var(--client-text-light);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.client-order-status {
+    text-align: right;
+}
+
+.client-order-price {
+    font-weight: 700;
+    color: var(--client-text);
+    margin-top: 4px;
+}
+
+/* --- TEZKOR AMALLAR --- */
+.client-quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+/* --- BOTTOM NAVIGATION --- */
+.client-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--client-card-bg);
+    display: flex;
+    justify-content: space-around;
+    padding: 0.5rem 1rem 1rem;
+    border-top: 1px solid var(--client-border);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03);
+    z-index: 100;
+}
+
+.client-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #94a3b8;
+    font-size: 0.7rem;
+    gap: 4px;
+    padding: 0.3rem;
+    flex: 1;
+    transition: all 0.2s;
+}
+
+.client-nav-item.active {
+    color: var(--client-primary);
+}
+
+.client-nav-icon {
+    font-size: 1.3rem;
+}
+
+/* --- BO'SH HOLAT (EMPTY STATE) --- */
+.client-empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #94a3b8;
+}
+
+.client-empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+}
+
+/* --- BADGES --- */
+.client-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.client-badge-active {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.client-badge-completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.client-badge-canceled {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ============================================
+   CLIENT PANEL - Mobile app uslubi
+   client/css/client.css
+   ============================================ */
+
+/* ... avvalgi stillar ... */
+
+/* --- YANGI BUYURTMA FORMASI --- */
+.client-new-order {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.client-new-order-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.client-new-order-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--client-text);
+    margin: 0;
+}
+
+.client-order-form {
+    background: var(--client-card-bg);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--client-border);
+}
+
+.client-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+}
+
+@media (max-width: 640px) {
+    .client-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.client-form-group {
+    margin-bottom: 0.5rem;
+}
+
+.client-form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--client-text);
+    font-size: 0.9rem;
+}
+
+.client-form-control {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    background: #fff;
+    transition: all 0.2s;
+    box-sizing: border-box;
+}
+
+.client-form-control:focus {
+    border-color: var(--client-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.client-form-control.error {
+    border-color: var(--client-danger);
+}
+
+.client-price-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--client-border);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.client-estimated-price {
+    color: var(--client-text-light);
+    font-size: 1rem;
+}
+
+.client-estimated-price b {
+    color: var(--client-primary);
+    font-size: 1.2rem;
+    margin-left: 0.5rem;
+}
+
+.client-submit-btn {
+    background: var(--client-primary);
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-width: 200px;
+}
+
+.client-submit-btn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.client-submit-btn:active {
+    transform: translateY(0);
+}
+
+/* --- MANZIL TANLASH MODALI --- */
+.client-address-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.client-address-modal.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.client-address-sheet {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 24px 24px 0 0;
+    padding: 1.5rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.client-address-modal.active .client-address-sheet {
+    transform: translateY(0);
+}
+
+.client-address-sheet .sheet-handle {
+    width: 50px;
+    height: 5px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    margin: 0 auto 1.5rem;
+}
+
+.client-address-item {
+    padding: 1rem;
+    border: 1px solid var(--client-border);
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.client-address-item:hover {
+    background: #f8fafc;
+    border-color: var(--client-primary);
+}
+
+.client-address-item.selected {
+    border-color: var(--client-primary);
+    background: #eff6ff;
+}
+
+/* --- YUKLASH ANIMATSIYASI --- */
+.client-loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid var(--client-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- VALIDATSIYA XABARLARI --- */
+.client-error-message {
+    color: var(--client-danger);
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+    display: block;
+}
+
+/* ============================================
+   CLIENT PANEL - Order Detail
+   client/css/client.css
+   ============================================ */
+
+/* ... avvalgi stillar ... */
+
+/* --- ORDER DETAIL PAGE --- */
+.client-order-detail {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.client-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.client-order-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.client-order-header-left h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--client-text);
+    margin: 0;
+}
+
+.client-order-id {
+    font-size: 0.9rem;
+    color: var(--client-text-light);
+    margin-top: 0.2rem;
+}
+
+.client-order-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.8rem;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-left: 0.5rem;
+}
+
+.client-order-badge-new {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.client-order-badge-active {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.client-order-badge-completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.client-order-badge-canceled {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.client-order-grid {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .client-order-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.client-order-card {
+    background: var(--client-card-bg);
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 1px solid var(--client-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    margin-bottom: 1.5rem;
+}
+
+.client-order-card:last-child {
+    margin-bottom: 0;
+}
+
+.client-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--client-text);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* --- Route (Yo'nalish) --- */
+.client-route-info {
+    position: relative;
+    padding-left: 1rem;
+}
+
+.client-route-point {
+    display: flex;
+    gap: 1rem;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 1.5rem;
+}
+
+.client-route-point:last-child {
+    padding-bottom: 0;
+}
+
+.client-point-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.client-point-dot.start {
+    background: var(--client-primary);
+    border: 3px solid #dbeafe;
+}
+
+.client-point-dot.end {
+    background: var(--client-success);
+    border: 3px solid #dcfce7;
+}
+
+.client-point-details {
+    flex: 1;
+}
+
+.client-point-label {
+    font-size: 0.75rem;
+    color: var(--client-text-light);
+    margin-bottom: 0.25rem;
+}
+
+.client-point-address {
+    font-weight: 600;
+    color: var(--client-text);
+    margin-bottom: 0.25rem;
+}
+
+.client-point-phone {
+    font-size: 0.85rem;
+    color: var(--client-text-light);
+}
+
+.client-route-line {
+    position: absolute;
+    left: 17px;
+    top: 10px;
+    bottom: 20px;
+    width: 2px;
+    background: #e2e8f0;
+    z-index: 1;
+}
+
+/* --- Yuk ma'lumotlari grid --- */
+.client-cargo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.client-cargo-item {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.client-cargo-label {
+    font-size: 0.75rem;
+    color: var(--client-text-light);
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.client-cargo-value {
+    font-weight: 600;
+    color: var(--client-text);
+    font-size: 1rem;
+}
+
+.client-cargo-value.price {
+    color: var(--client-primary);
+    font-size: 1.2rem;
+}
+
+/* --- Timeline (Tarix) --- */
+.client-timeline {
+    position: relative;
+    padding-left: 1rem;
+}
+
+.client-timeline-item {
+    position: relative;
+    padding-left: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-left: 2px solid #e2e8f0;
+}
+
+.client-timeline-item:last-child {
+    border-left: 2px solid transparent;
+    padding-bottom: 0;
+}
+
+.client-timeline-dot {
+    position: absolute;
+    left: -7px;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    border: 2px solid #fff;
+}
+
+.client-timeline-item.active .client-timeline-dot {
+    background: var(--client-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.client-timeline-time {
+    font-size: 0.7rem;
+    color: var(--client-text-light);
+    margin-bottom: 0.25rem;
+}
+
+.client-timeline-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--client-text);
+    margin-bottom: 0.2rem;
+}
+
+.client-timeline-desc {
+    font-size: 0.8rem;
+    color: var(--client-text-light);
+}
+
+/* --- Kuryer kartasi --- */
+.client-courier-card {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border-radius: 16px;
+    padding: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.client-courier-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--client-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.client-courier-info {
+    flex: 1;
+}
+
+.client-courier-name {
+    font-weight: 600;
+    color: var(--client-text);
+    margin-bottom: 0.2rem;
+}
+
+.client-courier-phone {
+    color: var(--client-primary);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.client-courier-phone:hover {
+    text-decoration: underline;
+}
+
+/* --- PDF tugmasi --- */
+.client-pdf-btn {
+    background: white;
+    border: 1px solid var(--client-border);
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.client-pdf-btn:hover {
+    background: #f8fafc;
+    border-color: var(--client-primary);
+}
+
+/* --- Yuklanish holati --- */
+.client-loading-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--client-text-light);
+}
+
+.client-error-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--client-danger);
+}
+
+.client-hidden {
+    display: none;
+}
+
+/* ============================================
+   CLIENT PANEL - Orders sahifasi
+   client/css/client.css
+   ============================================ */
+
+/* ... avvalgi stillar ... */
+
+/* --- ORDERS PAGE (Buyurtmalar tarixi) --- */
+.client-orders-page {
+    padding: 1rem;
+}
+
+.client-orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.client-orders-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--client-text);
+    margin: 0;
+}
+
+.client-orders-filter {
+    background: var(--client-card-bg);
+    border-radius: 16px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--client-border);
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.client-search-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 0.8rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    background: #fff;
+    transition: all 0.2s;
+}
+
+.client-search-input:focus {
+    border-color: var(--client-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.client-status-select {
+    width: 200px;
+    padding: 0.8rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    background: #fff;
+    cursor: pointer;
+}
+
+.client-status-select:focus {
+    border-color: var(--client-primary);
+    outline: none;
+}
+
+/* --- Orders List (Mobile card view) --- */
+.client-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.client-order-card {
+    background: var(--client-card-bg);
+    border-radius: 16px;
+    padding: 1.2rem;
+    border: 1px solid var(--client-border);
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.client-order-card:active {
+    transform: scale(0.99);
+    background: #f8fafc;
+}
+
+.client-order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+.client-order-id {
+    font-weight: 700;
+    color: var(--client-text);
+    font-size: 1rem;
+}
+
+.client-order-date {
+    font-size: 0.75rem;
+    color: var(--client-text-light);
+    background: #f1f5f9;
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+}
+
+.client-order-route {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--client-text-light);
+    font-size: 0.9rem;
+}
+
+.client-order-route span {
+    color: var(--client-text);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+}
+
+.client-order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--client-border);
+}
+
+.client-order-price {
+    font-weight: 700;
+    color: var(--client-primary);
+    font-size: 1.1rem;
+}
+
+.client-order-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.8rem;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.client-order-status.new {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.client-order-status.active {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.client-order-status.completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.client-order-status.cancelled {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* --- Desktop Table View --- */
+.client-orders-table-container {
+    background: var(--client-card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--client-border);
+    overflow-x: auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.client-orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.client-orders-table th {
+    background: #f8fafc;
+    color: var(--client-text-light);
+    font-weight: 600;
+    text-align: left;
+    padding: 1rem;
+    border-bottom: 2px solid var(--client-border);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.client-orders-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--client-border);
+    color: var(--client-text);
+    vertical-align: middle;
+}
+
+.client-orders-table tr:last-child td {
+    border-bottom: none;
+}
+
+.client-orders-table tr:hover {
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+.client-orders-table .address-cell {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.client-orders-table .price-cell {
+    font-weight: 600;
+    color: var(--client-primary);
+}
+
+.client-orders-table .action-cell {
+    text-align: right;
+}
+
+.client-view-btn {
+    padding: 0.4rem 1rem;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--client-text);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.client-view-btn:hover {
+    background: var(--client-primary);
+    color: white;
+}
+
+/* --- Empty State --- */
+.client-orders-empty {
+    text-align: center;
+    padding: 3rem;
+    background: var(--client-card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--client-border);
+}
+
+.client-orders-empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+}
+
+.client-orders-empty h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--client-text);
+    margin-bottom: 0.5rem;
+}
+
+.client-orders-empty p {
+    color: var(--client-text-light);
+    margin-bottom: 1.5rem;
+}
+
+/* --- Loading State --- */
+.client-orders-loading {
+    text-align: center;
+    padding: 3rem;
+    color: var(--client-text-light);
+}
+
+/* --- View Toggle (Mobile/Desktop) --- */
+.client-view-toggle {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+.client-view-toggle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--client-border);
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.client-view-toggle-btn.active {
+    background: var(--client-primary);
+    color: white;
+    border-color: var(--client-primary);
+}
+
+/* --- Mobile/Desktop visibility --- */
+@media (min-width: 768px) {
+    .client-orders-list {
+        display: none;
+    }
+
+    .client-orders-table-container {
+        display: block;
+    }
+}
+
+@media (max-width: 767px) {
+    .client-orders-table-container {
+        display: none;
+    }
+
+    .client-orders-list {
+        display: flex;
+    }
+
+    .client-view-toggle {
+        display: none;
+    }
+}
+
+/* ============================================
+   CLIENT PANEL - Profile sahifasi
+   client/css/client.css
+   ============================================ */
+
+/* ... avvalgi stillar ... */
+
+/* --- PROFILE PAGE --- */
+.client-profile-page {
+    padding: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.client-profile-header {
+    margin-bottom: 1.5rem;
+}
+
+.client-profile-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--client-text);
+    margin: 0 0 0.25rem 0;
+}
+
+.client-profile-header p {
+    color: var(--client-text-light);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.client-profile-card {
+    background: var(--client-card-bg);
+    border-radius: 24px;
+    padding: 1.5rem;
+    border: 1px solid var(--client-border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* --- Avatar Section --- */
+.client-avatar-section {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--client-border);
+}
+
+.client-avatar-large {
+    width: 80px;
+    height: 80px;
+    background: var(--client-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+    flex-shrink: 0;
+}
+
+.client-avatar-actions {
+    flex: 1;
+}
+
+.client-avatar-actions .btn {
+    margin-bottom: 0.5rem;
+}
+
+.client-avatar-note {
+    font-size: 0.75rem;
+    color: var(--client-text-light);
+}
+
+/* --- Form Styles --- */
+.client-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 480px) {
+    .client-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.client-form-group {
+    margin-bottom: 1.25rem;
+}
+
+.client-form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--client-text);
+    font-size: 0.9rem;
+}
+
+.client-form-control {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    background: #fff;
+    transition: all 0.2s;
+    box-sizing: border-box;
+}
+
+.client-form-control:focus {
+    border-color: var(--client-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.client-form-control:disabled {
+    background: #f8fafc;
+    color: var(--client-text-light);
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+}
+
+.client-form-help {
+    font-size: 0.75rem;
+    color: var(--client-text-light);
+    margin-top: 0.25rem;
+}
+
+/* --- Form Actions --- */
+.client-form-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--client-border);
+}
+
+.client-form-actions .btn {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    text-decoration: none;
+}
+
+.client-form-actions .btn-outline {
+    background: white;
+    border: 1px solid var(--client-border);
+    color: var(--client-text);
+}
+
+.client-form-actions .btn-outline:hover {
+    background: #f8fafc;
+    border-color: var(--client-text-light);
+}
+
+.client-form-actions .btn-primary {
+    background: var(--client-primary);
+    color: white;
+    border: none;
+}
+
+.client-form-actions .btn-primary:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* --- Password Change Section --- */
+.client-password-section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--client-border);
+}
+
+.client-password-toggle {
+    color: var(--client-primary);
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.client-password-toggle:hover {
+    text-decoration: underline;
+}
+
+.client-password-fields {
+    margin-top: 1rem;
+    display: none;
+}
+
+.client-password-fields.visible {
+    display: block;
+}
+
+/* --- Success Message --- */
+.client-success-message {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Stats Cards (Profile da ko'rsatish uchun) --- */
+.client-profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.client-stat-item {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.client-stat-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--client-primary);
+    margin-bottom: 0.25rem;
+}
+
+.client-stat-label {
+    font-size: 0.7rem;
+    color: var(--client-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* ============================================
+   CLIENT PANEL - Settings sahifasi
+   client/css/client.css
+   ============================================ */
+
+/* ... avvalgi stillar ... */
+
+/* --- SETTINGS PAGE --- */
+.client-settings-page {
+    padding: 1rem;
+}
+
+.client-settings-header {
+    margin-bottom: 1.5rem;
+}
+
+.client-settings-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--client-text);
+    margin: 0 0 0.25rem 0;
+}
+
+.client-settings-header p {
+    color: var(--client-text-light);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.client-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.client-settings-card {
+    background: var(--client-card-bg);
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 1px solid var(--client-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    height: fit-content;
+}
+
+.client-settings-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--client-text);
+    margin: 0 0 1.25rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--client-border);
+}
+
+/* --- Switch Toggle --- */
+.client-switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+}
+
+.client-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.client-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    transition: .3s;
+    border-radius: 24px;
+}
+
+.client-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+
+input:checked+.client-slider {
+    background-color: var(--client-primary);
+}
+
+input:checked+.client-slider:before {
+    transform: translateX(22px);
+}
+
+/* --- Settings Item (Toggle bilan) --- */
+.client-settings-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.client-settings-item:last-child {
+    margin-bottom: 0;
+}
+
+.client-settings-item-info h4 {
+    font-weight: 600;
+    color: var(--client-text);
+    margin-bottom: 0.25rem;
+    font-size: 0.95rem;
+}
+
+.client-settings-item-info p {
+    font-size: 0.75rem;
+    color: var(--client-text-light);
+}
+
+/* --- Button variants --- */
+.client-btn-primary {
+    background: var(--client-primary);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.client-btn-primary:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.client-btn-outline {
+    background: white;
+    border: 1px solid var(--client-border);
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--client-text);
+}
+
+.client-btn-outline:hover {
+    background: #f8fafc;
+    border-color: var(--client-text-light);
+}
+
+.client-btn-outline.active {
+    background: var(--client-primary);
+    color: white;
+    border-color: var(--client-primary);
+}
+
+.client-btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+}
+
+/* --- Language Selector --- */
+.client-language-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+/* --- Danger Zone --- */
+.client-danger-zone {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #fef2f2;
+    border: 1px solid #fee2e2;
+    border-radius: 16px;
+}
+
+.client-danger-zone h4 {
+    color: #b91c1c;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.client-danger-zone p {
+    color: #991b1b;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.client-btn-danger {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.client-btn-danger:hover {
+    background: #b91c1c;
+}
+
+/* --- App Version --- */
+.client-app-version {
+    text-align: center;
+    margin-top: 2rem;
+    color: var(--client-text-light);
+    font-size: 0.8rem;
+}
+
+/* ============================================
+   CLIENT PANEL - Mobile app uslubi
+   client/css/client.css
+   ============================================ */
+
+/* --- GLOBAL --- */
+:root {
+    --client-primary: #3b82f6;
+    --client-success: #22c55e;
+    --client-warning: #f59e0b;
+    --client-danger: #ef4444;
+    --client-text: #0f172a;
+    --client-text-light: #64748b;
+    --client-border: #f1f5f9;
+    --client-bg: #f5f7fa;
+    --client-card-bg: #ffffff;
+}
+
+body.client {
+    background-color: var(--client-bg);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    padding-top: 80px;
+    /* Header balandligi */
+    padding-bottom: 80px;
+    /* Bottom nav balandligi */
+}
+
+/* --- MOBILE HEADER (TO'G'RILANGAN) --- */
+.client-header {
+    background: var(--client-card-bg);
+    padding: 1rem 1.2rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--client-border);
+}
+
+.client-header .greeting {
+    flex: 1;
+}
+
+.client-header .greeting h1 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--client-text);
+    margin: 0 0 4px 0;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.client-header .greeting p {
+    font-size: 0.8rem;
+    color: var(--client-text-light);
+    margin: 0;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.client-header .header-actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-shrink: 0;
+}
+
+.client-header .icon-btn {
+    background: #f8fafc;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.client-header .icon-btn:hover {
+    background: #f1f5f9;
+    transform: scale(1.05);
+}
+
+.client-header .icon-btn:active {
+    transform: scale(0.95);
+}
+
+/* --- MAIN CONTENT (TO'G'RILANGAN) --- */
+.client-content {
+    padding: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* --- STATISTIKA KARTALARI (TO'G'RILANGAN) --- */
+.client-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.client-stat-card {
+    background: var(--client-card-bg);
+    border-radius: 16px;
+    padding: 1.2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    border: 1px solid var(--client-border);
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.client-stat-card:active {
+    transform: scale(0.98);
+    background: #f8fafc;
+}
+
+.client-stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+}
+
+.client-stat-icon.blue {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.client-stat-icon.orange {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.client-stat-icon.green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.client-stat-icon.purple {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.client-stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--client-text);
+    margin-bottom: 0.2rem;
+    line-height: 1.2;
+}
+
+.client-stat-label {
+    font-size: 0.7rem;
+    color: var(--client-text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+}
+
+/* --- FAQOL BUYURTMA KARTASI --- */
+.client-active-order {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.client-active-order::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.client-active-order .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.client-active-order .order-route {
+    margin: 1rem 0;
+    position: relative;
+    padding-left: 1rem;
+}
+
+.client-active-order .route-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.client-active-order .point-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-top: 4px;
+    position: relative;
+    z-index: 2;
+}
+
+.client-active-order .point-dot.start {
+    background: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+}
+
+.client-active-order .point-dot.end {
+    background: #f87171;
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2);
+}
+
+.client-active-order .route-line {
+    position: absolute;
+    left: 5px;
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    z-index: 1;
+}
+
+.client-active-order .courier-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.client-active-order .courier-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--client-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+/* --- SEKSIYON SARLAVHALARI --- */
+.client-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.client-section-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--client-text);
+    margin: 0;
+}
+
+.client-section-header a {
+    color: var(--client-primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* --- BUYURTMALAR RO'YXATI --- */
+.client-orders-list {
+    background: var(--client-card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--client-border);
+    margin-bottom: 1rem;
+}
+
+.client-order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--client-border);
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.client-order-item:last-child {
+    border-bottom: none;
+}
+
+.client-order-item:active {
+    background: #f8fafc;
+}
+
+.client-order-info h4 {
+    font-weight: 600;
+    color: var(--client-text);
+    margin: 0 0 4px 0;
+    font-size: 0.95rem;
+}
+
+.client-order-address {
+    font-size: 0.8rem;
+    color: var(--client-text-light);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.client-order-status {
+    text-align: right;
+}
+
+.client-order-price {
+    font-weight: 700;
+    color: var(--client-text);
+    margin-top: 4px;
+    font-size: 0.95rem;
+}
+
+/* --- TEZKOR AMALLAR --- */
+.client-quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+/* --- BOTTOM NAVIGATION (TO'G'RILANGAN) --- */
+.client-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: var(--client-card-bg);
+    display: flex;
+    justify-content: space-around;
+    padding: 0.5rem 1rem 1rem;
+    border-top: 1px solid var(--client-border);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03);
+    z-index: 100;
+    height: 70px;
+    box-sizing: border-box;
+}
+
+.client-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #94a3b8;
+    font-size: 0.7rem;
+    gap: 4px;
+    padding: 0.3rem;
+    flex: 1;
+    transition: all 0.2s;
+    max-width: 70px;
+}
+
+.client-nav-item.active {
+    color: var(--client-primary);
+}
+
+.client-nav-icon {
+    font-size: 1.3rem;
+}
+
+/* --- BADGES --- */
+.client-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.client-badge-active {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.client-badge-completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.client-badge-canceled {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* --- BO'SH HOLAT (EMPTY STATE) --- */
+.client-empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #94a3b8;
+}
+
+.client-empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 380px) {
+    .client-header .greeting h1 {
+        font-size: 1rem;
+        max-width: 150px;
+    }
+
+    .client-header .greeting p {
+        font-size: 0.7rem;
+        max-width: 150px;
+    }
+
+    .client-stat-value {
+        font-size: 1.3rem;
+    }
+
+    .client-stat-label {
+        font-size: 0.65rem;
+    }
+}
+
+/* ============================================
+   CLIENT PANEL - Notification sahifasi
+   client/css/client.css
+   ============================================ */
+
+/* ... avvalgi stillar ... */
+
+/* --- NOTIFICATION TABS --- */
+.client-notification-tabs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    margin-bottom: 0.5rem;
+}
+
+.client-notification-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.client-tab {
+    background: #f1f5f9;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--client-text-light);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.client-tab.active {
+    background: var(--client-primary);
+    color: white;
+}
+
+.client-tab:active {
+    transform: scale(0.95);
+}
+
+/* --- NOTIFICATIONS LIST --- */
+.client-notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding-bottom: 1rem;
+}
+
+/* Notification Item */
+.client-notification-item {
+    background: var(--client-card-bg);
+    border-radius: 16px;
+    padding: 1rem;
+    border: 1px solid var(--client-border);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+    animation: slideIn 0.3s ease;
+}
+
+.client-notification-item.unread {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+}
+
+.client-notification-item:active {
+    transform: scale(0.99);
+    background: #f8fafc;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Notification Icon */
+.client-notif-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.client-notif-icon.order {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.client-notif-icon.courier {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.client-notif-icon.payment {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.client-notif-icon.promo {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.client-notif-icon.system {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* Notification Content */
+.client-notif-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.client-notif-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.3rem;
+}
+
+.client-notif-title {
+    font-weight: 600;
+    color: var(--client-text);
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.client-notif-time {
+    font-size: 0.7rem;
+    color: var(--client-text-light);
+    white-space: nowrap;
+}
+
+.client-notif-message {
+    font-size: 0.85rem;
+    color: var(--client-text-light);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    /* -webkit-line-clamp: 2; */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Notification Badge */
+.client-notif-badge {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--client-primary);
+    margin-right: 0.5rem;
+}
+
+.client-notif-badge.urgent {
+    background: var(--client-danger);
+}
+
+/* Notification Footer */
+.client-notif-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.client-notif-tag {
+    background: #f1f5f9;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    color: var(--client-text-light);
+}
+
+.client-notif-action {
+    color: var(--client-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Empty State */
+.client-notif-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: var(--client-card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--client-border);
+}
+
+.client-notif-empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+}
+
+.client-notif-empty h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--client-text);
+    margin-bottom: 0.5rem;
+}
+
+.client-notif-empty p {
+    color: var(--client-text-light);
+    margin-bottom: 1.5rem;
+}
+
+/* Loading State */
+.client-loading-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--client-text-light);
+}
+
+/* Notification Detail Modal */
+.client-notif-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.client-notif-modal.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.client-notif-sheet {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 24px 24px 0 0;
+    padding: 1.5rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.client-notif-modal.active .client-notif-sheet {
+    transform: translateY(0);
+}
+
+.client-notif-sheet .sheet-handle {
+    width: 50px;
+    height: 5px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    margin: 0 auto 1.5rem;
+}
+
+/* Mark all as read button */
+.client-mark-read {
+    background: none;
+    border: none;
+    color: var(--client-primary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.client-mark-read:hover {
+    text-decoration: underline;
+}
+
+/* Bulk actions */
+.client-bulk-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
+/* ============================================
+   CLIENT PANEL - Support sahifasi
+   client/css/client.css
+   ============================================ */
+
+/* --- Support Page --- */
+.client-support-page {
+    padding: 1rem;
+}
+
+.client-support-section {
+    margin-bottom: 2rem;
+}
+
+.client-section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--client-text);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* --- FAQ List --- */
+.client-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.client-faq-item {
+    background: var(--client-card-bg);
+    border: 1px solid var(--client-border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.client-faq-question {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--client-text);
+}
+
+.client-faq-question:active {
+    background: #f8fafc;
+}
+
+.client-faq-arrow {
+    transition: transform 0.3s ease;
+    color: var(--client-text-light);
+}
+
+.client-faq-item.active .client-faq-arrow {
+    transform: rotate(180deg);
+}
+
+.client-faq-answer {
+    padding: 0 1rem 1rem;
+    color: var(--client-text-light);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    display: none;
+}
+
+.client-faq-item.active .client-faq-answer {
+    display: block;
+}
+
+/* --- Contact Grid --- */
+.client-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.client-contact-card {
+    background: var(--client-card-bg);
+    border: 1px solid var(--client-border);
+    border-radius: 16px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+}
+
+.client-contact-card:active {
+    transform: scale(0.98);
+    background: #f8fafc;
+}
+
+.client-contact-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.client-contact-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.client-contact-label {
+    font-size: 0.7rem;
+    color: var(--client-text-light);
+    margin-bottom: 0.2rem;
+}
+
+.client-contact-value {
+    font-weight: 600;
+    color: var(--client-text);
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- Quick Actions --- */
+.client-support-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+.client-action-card {
+    background: var(--client-card-bg);
+    border: 1px solid var(--client-border);
+    border-radius: 16px;
+    padding: 1rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s;
+}
+
+.client-action-card:active {
+    transform: scale(0.95);
+    background: #f8fafc;
+}
+
+.client-action-icon {
+    font-size: 1.5rem;
+}
+
+.client-action-card span:last-child {
+    font-size: 0.75rem;
+    text-align: center;
+    color: var(--client-text-light);
+}
+
+/* --- Live Chat --- */
+.client-live-chat {
+    position: fixed;
+    bottom: 80px;
+    right: 1rem;
+    left: 1rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+    max-height: 80vh;
+    border: 1px solid var(--client-border);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.client-chat-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--client-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--client-primary);
+    color: white;
+    border-radius: 20px 20px 0 0;
+}
+
+.client-chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.client-chat-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    color: var(--client-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.client-chat-title {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.client-chat-status {
+    font-size: 0.7rem;
+    opacity: 0.9;
+}
+
+.client-chat-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.client-chat-messages {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    background: #f8fafc;
+}
+
+.client-chat-message {
+    max-width: 80%;
+    padding: 0.8rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    position: relative;
+}
+
+.client-chat-message.client {
+    align-self: flex-end;
+    background: var(--client-primary);
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.client-chat-message.support {
+    align-self: flex-start;
+    background: white;
+    color: var(--client-text);
+    border-bottom-left-radius: 2px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.client-chat-time {
+    font-size: 0.6rem;
+    margin-top: 0.3rem;
+    opacity: 0.7;
+    display: block;
+}
+
+.client-chat-input-area {
+    padding: 1rem;
+    border-top: 1px solid var(--client-border);
+    display: flex;
+    gap: 0.5rem;
+    background: white;
+    border-radius: 0 0 20px 20px;
+}
+
+.client-chat-input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--client-border);
+    border-radius: 30px;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.client-chat-input:focus {
+    border-color: var(--client-primary);
+}
+
+.client-chat-send {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--client-primary);
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.client-chat-send:active {
+    transform: scale(0.9);
+}
+
+/* --- Responsive --- */
+@media (max-width: 380px) {
+    .client-contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .client-support-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   CLIENT PANEL - Scroll Fixes (Fixed Header/Nav)
+   ============================================ */
+
+:root {
+    --client-header-height: 70px;
+    --client-bottom-nav-height: 70px;
+}
+
+html,
+body.client {
+    min-height: 100%;
+}
+
+body.client {
+    padding-top: var(--client-header-height);
+    padding-bottom: var(--client-bottom-nav-height);
+    overflow-y: auto;
+}
+
+.client-header {
+    height: var(--client-header-height);
+}
+
+.client-bottom-nav {
+    height: var(--client-bottom-nav-height);
+}
+
+.client-content,
+.client-orders-page,
+.client-new-order,
+.client-order-detail,
+.client-profile-page,
+.client-settings-page,
+.client-support-page,
+.client-notifications-page,
+.client-payments-page,
+.client-tracking-page,
+.client-addresses-page {
+    min-height: calc(100vh - var(--client-header-height) - var(--client-bottom-nav-height));
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+}
+
+/* Orders page: duplicate .client-orders-list rules can override with overflow hidden */
+.client-orders-page .client-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    margin-bottom: calc(var(--client-bottom-nav-height) + 1rem);
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+}
+
+.client-orders-page .client-orders-table-container {
+    margin-bottom: calc(var(--client-bottom-nav-height) + 1rem);
+}
+
+/* Support page: ensure last blocks are not hidden behind fixed bottom nav */
+.client-support-page .client-support-section:last-of-type {
+    margin-bottom: 1rem;
+}
+
+.client-support-page .client-support-actions {
+    margin-bottom: calc(var(--client-bottom-nav-height) + 1rem);
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+}
+
+/* Profile page: keep last form buttons fully visible above fixed nav */
+.client-profile-page .client-profile-card {
+    margin-bottom: calc(var(--client-bottom-nav-height) + 1rem);
+}
+
+.client-profile-page .client-form-actions {
+    margin-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+}
+
+/* Settings page: keep bottom blocks fully visible above fixed nav */
+.client-settings-page .client-settings-grid {
+    margin-bottom: 1rem;
+}
+
+.client-settings-page .client-danger-zone {
+    margin-bottom: 1rem;
+}
+
+.client-settings-page .client-app-version {
+    margin-bottom: calc(var(--client-bottom-nav-height) + 1rem);
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+}
+

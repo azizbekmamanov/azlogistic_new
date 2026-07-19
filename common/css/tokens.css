@@ -1,0 +1,58 @@
+:root {
+    /* --- ASOSIY RANGLAR (Brand Colors) --- */
+    --primary-color: #2563EB;       /* Asosiy ko'k */
+    --primary-hover: #1D4ED8;       /* Bosgandagi ko'k */
+    --secondary-color: #64748B;     /* Yordamchi kulrang */
+    
+    /* --- HOLAT RANGLARI (Status Colors) --- */
+    --success-color: #22C55E;       /* Bajarildi/To'landi */
+    --warning-color: #F59E0B;       /* Kutilmoqda */
+    --danger-color: #EF4444;        /* Bekor qilindi/Xato */
+    --info-color: #3B82F6;          /* Ma'lumot */
+
+    /* --- FON RANGLARI (Backgrounds) --- */
+    --bg-body: #F1F5F9;             /* Umumiy fon */
+    --bg-surface: #FFFFFF;          /* Kartochkalar foni */
+    --bg-sidebar: #0F172A;          /* Admin panel menyusi */
+
+    /* --- MATN RANGLARI (Typography) --- */
+    --text-main: #1E293B;           /* Asosiy matn */
+    --text-muted: #64748B;          /* Oqaroq matn */
+    --text-inverted: #FFFFFF;       /* To'q fondagi matn */
+
+    /* --- CHEGARALAR (Borders) --- */
+    --border-color: #E2E8F0;
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-full: 9999px;
+
+    /* --- SHADOWS (Soyalar) --- */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+
+    /* --- SPACING (Masofalar) --- */
+    --space-1: 0.25rem;  /* 4px */
+    --space-2: 0.5rem;   /* 8px */
+    --space-3: 0.75rem;  /* 12px */
+    --space-4: 1rem;     /* 16px */
+    --space-6: 1.5rem;   /* 24px */
+    --space-8: 2rem;     /* 32px */
+
+    /* --- FONT O'LCHAMLARI --- */
+    --font-xs: 0.75rem;
+    --font-sm: 0.875rem;
+    --font-base: 1rem;
+    --font-lg: 1.125rem;
+    --font-xl: 1.25rem;
+    --font-2xl: 1.5rem;
+    
+    /* --- Z-INDEX --- */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-toast: 1060;
+}

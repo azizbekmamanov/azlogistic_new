@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuryerlar | AzLogistik</title>
+    
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../../common/css/layouts.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <script>
+        // Admin tekshirish
+        if (localStorage.getItem('role') !== 'admin') {
+            window.location.replace('../../auth/html/login.html');
+        }
+    </script>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <!-- TOPBAR -->
+        <div id="topbar-container"></div>
+
+        <div class="content-wrapper">
+            
+            <div class="d-flex justify-between items-center mb-4">
+                <h2 style="font-size: 1.5rem; font-weight: 700;">🛵 Kuryerlar</h2>
+                <button class="btn btn-primary">
+                    + Kuryer qo'shish
+                </button>
+            </div>
+
+            <div class="card mb-4" style="padding: 1rem;">
+                <div class="d-flex" style="gap: 1rem;">
+                    <div style="flex: 1; position: relative;">
+                        <input type="text" id="search-input" class="form-control" placeholder="Ism yoki telefon orqali qidirish...">
+                    </div>
+                    <select id="status-filter" class="form-control" style="width: 200px;">
+                        <option value="all">Barcha holatlar</option>
+                        <option value="online">🟢 Online</option>
+                        <option value="busy">🔴 Band</option>
+                        <option value="offline">⚪ Offline</option>
+                        <option value="pending">⏳ Kutilmoqda</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Kuryer</th>
+                            <th>Telefon</th>
+                            <th>Transport</th>
+                            <th>Reyting</th>
+                            <th>Balans</th>
+                            <th>Holat</th>
+                            <th style="text-align: right;">Amallar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="couriers-list">
+                        <tr><td colspan="7" class="text-center p-4">Yuklanmoqda...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- COMMON JS -->
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/config/roles.js"></script>
+    <script src="../../common/js/core/api.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    <script src="../../common/js/ui/layout.js"></script>
+    <script src="../../common/js/ui/toast.js"></script>
+    <script src="../../common/js/ui/topbar.js"></script>
+    
+    <!-- PAGE JS -->
+    <script src="../js/couriers.js"></script>
+
+</body>
+</html>

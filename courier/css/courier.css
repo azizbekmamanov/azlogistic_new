@@ -1,0 +1,198 @@
+/* --- KURYER ILOVASI STILI (Mobile App Look) --- */
+
+:root {
+    --app-bg: #f8fafc;
+    --nav-height: 65px;
+}
+
+body {
+    background-color: var(--app-bg);
+    
+    /* 1. Header menyu uchun tepadan joy ochamiz */
+    padding-top: 90px; 
+    
+    /* 2. Bottom menyu uchun pastdan joy ochamiz */
+    padding-bottom: 120px; 
+
+    /* 3. MUHIM: Ekranni "qaltirashini" (rezina effektini) o'chiradi */
+    overscroll-behavior-y: none; 
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 1. Header (Tepa qism) */
+.app-header {
+    background: #fff;
+    padding: 1rem;
+    
+    /* STICKY EMAS, FIXED QILAMIZ */
+    position: fixed; 
+    top: 0; 
+    left: 0;
+    width: 100%; /* Eniga to'liq bo'lsin */
+    
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    /* Balandligini aniq qilib qo'ygan yaxshi (masalan 70-80px) */
+    height: 80px; 
+    box-sizing: border-box; /* Padding hisobga olinsin */
+}
+
+.courier-status-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Status Switch (Online/Offline tugmasi) */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+    position: absolute; cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #cbd5e1;
+    transition: .4s; border-radius: 34px;
+}
+.slider:before {
+    position: absolute; content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background-color: white;
+    transition: .4s; border-radius: 50%;
+}
+input:checked + .slider { background-color: var(--success-color); }
+input:checked + .slider:before { transform: translateX(20px); }
+
+/* 2. Dashboard Kartalari */
+.stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 1rem;
+}
+
+.app-card {
+    background: #fff;
+    padding: 1.25rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.big-number {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-main);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.small-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* 3. Faol Buyurtma (Active Order) */
+.active-task-card {
+    background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+    color: white;
+    margin: 0 1rem;
+    padding: 1.5rem;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.3);
+}
+
+.task-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+}
+
+.task-route {
+    display: flex; flex-direction: column; gap: 15px;
+    position: relative; padding-left: 20px;
+}
+.task-route::before {
+    content: ''; position: absolute; left: 6px; top: 5px; bottom: 5px;
+    width: 2px; background: rgba(255,255,255,0.3);
+}
+
+.route-stop { position: relative; }
+.route-stop::after {
+    content: ''; position: absolute; left: -24px; top: 4px;
+    width: 10px; height: 10px; border-radius: 50%; background: #fff;
+}
+.route-stop.start::after { background: #4ade80; }
+.route-stop.end::after { background: #f87171; }
+
+/* 4. Bottom Navigation (Pastki menyu) */
+.bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; width: 100%;
+    height: 70px;
+    background: #fff;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+    z-index: 1000;
+    padding-bottom: env(safe-area-inset-bottom); /* iPhone uchun */
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.75rem;
+    gap: 4px;
+    width: 60px;
+}
+
+.nav-icon { font-size: 1.5rem; }
+.nav-item.active { color: var(--primary-color); font-weight: 600; }
+
+/* --- BOTTOM SHEET MODAL --- */
+
+/* Orqa fon qorayishi */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); z-index: 1000;
+    display: none; opacity: 0; transition: opacity 0.3s;
+}
+.modal-overlay.active { display: block; opacity: 1; }
+
+/* Oynaning o'zi */
+.bottom-sheet {
+    position: fixed; bottom: -100%; left: 0; width: 100%;
+    background: white; z-index: 1001;
+    border-radius: 24px 24px 0 0;
+    padding: 20px;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+    transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding-bottom: 40px; /* iPhone pastki chizig'i uchun */
+}
+.bottom-sheet.active { bottom: 0; }
+
+.sheet-handle {
+    width: 50px; height: 5px; background: #e2e8f0;
+    border-radius: 10px; margin: 0 auto 20px auto;
+}
+
+.modal-input {
+    width: 100%; padding: 14px; border: 1px solid #e2e8f0;
+    border-radius: 10px; font-size: 1.1rem; font-weight: 600;
+    outline: none; transition: border 0.2s;
+}
+.modal-input:focus { border-color: var(--primary-color); }

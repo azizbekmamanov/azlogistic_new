@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bildirishnomalar | AzLogistik</title>
+
+    <!-- COMMON CSS -->
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../../common/css/layouts.css">
+    <link rel="stylesheet" href="../../common/css/components.css">
+
+    <!-- ADMIN CSS -->
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <style>
+        .notifications-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .notifications-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-left h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .header-left p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-tab:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .filter-tab.active {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .filter-tab .count {
+            background: rgba(0,0,0,0.1);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+
+        .filter-tab.active .count {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .notifications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .notification-item {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            gap: 15px;
+            transition: all 0.2s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-color: #94a3b8;
+        }
+
+        .notification-item.unread {
+            background: #f0f9ff;
+            border-color: #7dd3fc;
+        }
+
+        .notification-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 1rem;
+        }
+
+        .notification-badge {
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .notification-badge.important {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .notification-badge.new {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .notification-message {
+            color: #475569;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .notification-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-time {
+            color: #94a3b8;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .notification-item:hover .notification-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+
+        .action-btn:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .empty-state-icon {
+            font-size: 5rem;
+            opacity: 0.3;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .load-more {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .load-more-btn {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .load-more-btn:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1e293b;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .notifications-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .notification-actions {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Admin tekshirish
+        if (localStorage.getItem('role') !== 'admin') {
+            window.location.replace('../../auth/html/login.html');
+        }
+    </script>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <!-- TOPBAR -->
+        <div id="topbar-container"></div>
+
+        <div class="content-wrapper">
+            <div class="notifications-container">
+                
+                <!-- Header -->
+                <div class="notifications-header">
+                    <div class="header-left">
+                        <h1>🔔 Bildirishnomalar</h1>
+                        <p>Siz uchun muhim yangiliklar va xabarlar</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-icon" onclick="markAllAsRead()" title="Hammasini o'qildi deb belgilash">
+                            ✅
+                        </button>
+                        <button class="btn-icon" onclick="refreshNotifications()" title="Yangilash">
+                            🔄
+                        </button>
+                        <button class="btn-icon" onclick="openSettings()" title="Sozlamalar">
+                            ⚙️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter tabs -->
+                <div class="filter-tabs">
+                    <button class="filter-tab active" onclick="filterNotifications('all')" id="tab-all">
+                        <span>📬</span> Barchasi
+                        <span class="count" id="count-all">12</span>
+                    </button>
+                    <button class="filter-tab" onclick="filterNotifications('unread')" id="tab-unread">
+                        <span>🆕</span> O'qilmaganlar
+                        <span class="count" id="count-unread">5</span>
+                    </button>
+                    <button class="filter-tab" onclick="filterNotifications('important')" id="tab-important">
+                        <span>⭐</span> Muhimlari
+                        <span class="count" id="count-important">3</span>
+                    </button>
+                    <button class="filter-tab" onclick="filterNotifications('orders')" id="tab-orders">
+                        <span>📦</span> Buyurtmalar
+                        <span class="count" id="count-orders">4</span>
+                    </button>
+                    <button class="filter-tab" onclick="filterNotifications('system')" id="tab-system">
+                        <span>⚙️</span> Tizim
+                        <span class="count" id="count-system">2</span>
+                    </button>
+                </div>
+
+                <!-- Notifications list -->
+                <div class="notifications-list" id="notifications-list">
+                    <!-- JS orqali yuklanadi -->
+                </div>
+
+                <!-- Load more button -->
+                <div class="load-more" id="load-more">
+                    <button class="load-more-btn" onclick="loadMoreNotifications()">
+                        Ko'proq yuklash
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- COMMON JS -->
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/config/roles.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    <script src="../../common/js/ui/layout.js"></script>
+    <script src="../../common/js/ui/toast.js"></script>
+
+    <!-- PAGE JS -->
+    <script src="../js/notifications.js"></script>
+</body>
+</html>

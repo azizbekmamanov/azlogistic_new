@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyurtma Tafsilotlari | Logistics Pro</title>
+    
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../../common/css/layouts.css">
+    <link rel="stylesheet" href="../css/admin.css"> <style>
+        /* Admin uchun maxsus elementlar */
+        .route-visual {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e2e8f0;
+        }
+        .route-point { text-align: center; flex: 1; }
+        .route-line { flex: 2; height: 2px; background: #cbd5e1; position: relative; margin: 0 1rem; }
+        .route-line::after { content: '✈️'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 1.2rem; }
+        
+        .point-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-bottom: 0.5rem; }
+        .dot-start { background: var(--primary-color); }
+        .dot-end { background: var(--success-color); }
+
+        .control-panel {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="main-content">
+        <div class="content-wrapper">
+            
+            <div class="d-flex justify-between items-center mb-4">
+                <div class="d-flex items-center" style="gap: 1rem;">
+                    <a href="orders.html" class="btn btn-outline">← Orqaga</a>
+                    <h2 style="font-size: 1.25rem; font-weight: 700;">Buyurtma #<span id="order-id">...</span></h2>
+                    <span id="order-status" class="badge">Yuklanmoqda...</span>
+                </div>
+                <div class="d-flex" style="gap: 10px;">
+                    <button class="btn btn-outline" style="color: red; border-color: red;">Bekor qilish</button>
+                    <button class="btn btn-primary">Saqlash</button>
+                </div>
+            </div>
+
+            <div class="dashboard-main-grid">
+                
+                <div>
+                    <div class="card mb-4">
+                        <h3 class="stat-label">Marshrut</h3>
+                        <div class="route-visual">
+                            <div class="route-point">
+                                <div class="point-dot dot-start"></div>
+                                <div style="font-weight: 600;" id="from-address">...</div>
+                                <div class="text-muted text-sm">Yuboruvchi</div>
+                            </div>
+                            <div class="route-line"></div>
+                            <div class="route-point">
+                                <div class="point-dot dot-end"></div>
+                                <div style="font-weight: 600;" id="to-address">...</div>
+                                <div class="text-muted text-sm">Qabul qiluvchi</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="gap: 1.5rem;">
+                        <div class="card">
+                            <h3 class="stat-label">Mijoz haqida</h3>
+                            <div class="d-flex items-center mb-3">
+                                <div class="table-avatar" style="margin-right: 10px;">A</div>
+                                <div>
+                                    <div style="font-weight: 600;" id="client-name">...</div>
+                                    <div class="text-muted text-sm" id="client-phone">...</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline w-full btn-sm">📞 Qo'ng'iroq qilish</button>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="stat-label">Yuk ma'lumotlari</h3>
+                            <div class="d-flex justify-between mb-2">
+                                <span class="text-muted">Og'irligi:</span>
+                                <span style="font-weight: 600;">5.2 kg</span>
+                            </div>
+                            <div class="d-flex justify-between mb-2">
+                                <span class="text-muted">Turi:</span>
+                                <span style="font-weight: 600;">Texnika</span>
+                            </div>
+                            <div class="d-flex justify-between">
+                                <span class="text-muted">Narxi:</span>
+                                <span style="font-weight: 700; color: var(--primary-color);">150 000 so'm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-panel">
+                    <h3 class="stat-label mb-4">Boshqaruv</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Kuryer biriktirish</label>
+                        <select class="form-control">
+                            <option>Azizbek Rahimov (Nexia 3)</option>
+                            <option>Sardor Kamilov (Spark)</option>
+                            <option>-- Tanlanmagan --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Statusni o'zgartirish</label>
+                        <select class="form-control">
+                            <option value="new">Yangi</option>
+                            <option value="active" selected>Yo'lda</option>
+                            <option value="completed">Yetkazildi</option>
+                            <option value="canceled">Bekor qilindi</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Izoh (Admin uchun)</label>
+                        <textarea class="form-control" rows="3" placeholder="Ichki izohlar..."></textarea>
+                    </div>
+
+                    <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 1rem 0;">
+                    
+                    <div class="text-sm text-muted">
+                        Yaratildi: 14.02.2026 10:30 <br>
+                        Oxirgi o'zgarish: 2 soat oldin
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/config/roles.js"></script>
+    <script src="../../common/js/core/api.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    <script src="../../common/js/core/guard.js"></script>
+    <script src="../../common/js/ui/layout.js"></script>
+    <script src="../../common/js/ui/topbar.js"></script>
+    
+    <script src="../js/order-detail.js"></script>
+
+</body>
+</html>

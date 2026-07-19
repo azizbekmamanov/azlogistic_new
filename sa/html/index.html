@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin | AzLogistic</title>
+
+    <!-- COMMON CSS -->
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../../common/css/layouts.css">
+    <link rel="stylesheet" href="../../common/css/components.css">
+
+    <!-- SA CSS -->
+    <link rel="stylesheet" href="../css/sa.css">
+</head>
+
+<body>
+    <script>
+        // Super Admin tekshirish
+        if (localStorage.getItem('role') !== 'sa') {
+            window.location.replace('../../auth/html/login.html');
+        }
+    </script>
+
+    <!-- Sidebar -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <!-- Topbar -->
+        <div id="topbar-container"></div>
+
+        <div class="content-wrapper">
+
+            <!-- Page Header -->
+            <div class="sa-header">
+                <div>
+                    <h1 class="sa-page-title">Super Admin panel</h1>
+                    <p class="sa-page-subtitle">Barcha tizimlar va tenantlar ustidan nazorat</p>
+                </div>
+                <div class="sa-header-actions">
+                    <button class="sa-btn sa-btn-primary" onclick="window.location.href='tenants.html'">
+                        <span>➕</span> Yangi tenant
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="sa-stats-grid">
+                <div class="sa-stat-card" onclick="window.location.href='tenants.html'">
+                    <div class="sa-stat-icon blue">🏢</div>
+                    <div class="sa-stat-info">
+                        <div class="sa-stat-value" id="stat-tenants">0</div>
+                        <div class="sa-stat-label">Tenantlar</div>
+                    </div>
+                    <div class="sa-stat-trend up">+2</div>
+                </div>
+
+                <div class="sa-stat-card" onclick="window.location.href='users.html'">
+                    <div class="sa-stat-icon green">👥</div>
+                    <div class="sa-stat-info">
+                        <div class="sa-stat-value" id="stat-users">0</div>
+                        <div class="sa-stat-label">Foydalanuvchilar</div>
+                    </div>
+                    <div class="sa-stat-trend up">+45</div>
+                </div>
+
+                <div class="sa-stat-card" onclick="window.location.href='orders.html'">
+                    <div class="sa-stat-icon orange">📦</div>
+                    <div class="sa-stat-info">
+                        <div class="sa-stat-value" id="stat-orders">0</div>
+                        <div class="sa-stat-label">Buyurtmalar</div>
+                    </div>
+                    <div class="sa-stat-trend up">+124</div>
+                </div>
+
+                <div class="sa-stat-card" onclick="window.location.href='revenue.html'">
+                    <div class="sa-stat-icon purple">💰</div>
+                    <div class="sa-stat-info">
+                        <div class="sa-stat-value" id="stat-revenue">0 so'm</div>
+                        <div class="sa-stat-label">Umumiy tushum</div>
+                    </div>
+                    <div class="sa-stat-trend up">+12%</div>
+                </div>
+            </div>
+
+            <!-- Quick Stats Row -->
+            <div class="sa-quick-stats">
+                <div class="sa-quick-stat">
+                    <span class="sa-quick-label">Faol tenantlar</span>
+                    <span class="sa-quick-value" id="quick-active-tenants">8</span>
+                </div>
+                <div class="sa-quick-stat">
+                    <span class="sa-quick-label">Kutilayotgan so'rovlar</span>
+                    <span class="sa-quick-value" id="quick-pending-requests">12</span>
+                </div>
+                <div class="sa-quick-stat">
+                    <span class="sa-quick-label">Online adminlar</span>
+                    <span class="sa-quick-value" id="quick-online-admins">5</span>
+                </div>
+                <div class="sa-quick-stat">
+                    <span class="sa-quick-label">Server holati</span>
+                    <span class="sa-quick-value" style="color: #22c55e;">● Online</span>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="sa-dashboard-grid">
+
+                <!-- Tenantlar ro'yxati -->
+                <div class="sa-card">
+                    <div class="sa-card-header">
+                        <h3 class="sa-card-title">
+                            <span>🏢</span> Oxirgi tenantlar
+                        </h3>
+                        <a href="tenants.html" class="sa-card-link">Barchasi →</a>
+                    </div>
+
+                    <div class="sa-table-responsive">
+                        <table class="sa-table">
+                            <thead>
+                                <tr>
+                                    <th>Tenant</th>
+                                    <th>Admin</th>
+                                    <th>Status</th>
+                                    <th>Buyurtmalar</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-tenants">
+                                <!-- JS orqali to'ldiriladi -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Kuryer so'rovlari -->
+                <div class="sa-card">
+                    <div class="sa-card-header">
+                        <h3 class="sa-card-title">
+                            <span>🛵</span> Kuryer so'rovlari
+                        </h3>
+                        <a href="requests.html" class="sa-card-link">Barchasi →</a>
+                    </div>
+
+                    <div class="sa-request-list" id="courier-requests">
+                        <!-- JS orqali to'ldiriladi -->
+                    </div>
+                </div>
+
+                <!-- Tizim monitoringi -->
+                <div class="sa-card">
+                    <div class="sa-card-header">
+                        <h3 class="sa-card-title">
+                            <span>📊</span> Tizim holati
+                        </h3>
+                        <a href="monitoring.html" class="sa-card-link">Batafsil →</a>
+                    </div>
+
+                    <div class="sa-system-stats">
+                        <div class="sa-system-stat">
+                            <div class="sa-system-label">
+                                <span>CPU</span>
+                                <span id="cpu-usage">45%</span>
+                            </div>
+                            <div class="sa-progress-bar">
+                                <div class="sa-progress-fill" style="width: 45%;" id="cpu-progress"></div>
+                            </div>
+                        </div>
+
+                        <div class="sa-system-stat">
+                            <div class="sa-system-label">
+                                <span>RAM</span>
+                                <span id="ram-usage">62%</span>
+                            </div>
+                            <div class="sa-progress-bar">
+                                <div class="sa-progress-fill" style="width: 62%;" id="ram-progress"></div>
+                            </div>
+                        </div>
+
+                        <div class="sa-system-stat">
+                            <div class="sa-system-label">
+                                <span>Disk</span>
+                                <span id="disk-usage">38%</span>
+                            </div>
+                            <div class="sa-progress-bar">
+                                <div class="sa-progress-fill" style="width: 38%;" id="disk-progress"></div>
+                            </div>
+                        </div>
+
+                        <div class="sa-system-info">
+                            <div class="sa-system-info-item">
+                                <span>📡 API status:</span>
+                                <span class="sa-status-badge sa-status-success">200 OK</span>
+                            </div>
+                            <div class="sa-system-info-item">
+                                <span>💾 Database:</span>
+                                <span class="sa-status-badge sa-status-success">Connected</span>
+                            </div>
+                            <div class="sa-system-info-item">
+                                <span>📧 Email service:</span>
+                                <span class="sa-status-badge sa-status-success">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audit log -->
+                <div class="sa-card">
+                    <div class="sa-card-header">
+                        <h3 class="sa-card-title">
+                            <span>📋</span> So'nggi amallar
+                        </h3>
+                        <a href="audit.html" class="sa-card-link">Audit log →</a>
+                    </div>
+
+                    <div class="sa-activity-list" id="recent-activities">
+                        <!-- JS orqali to'ldiriladi -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- COMMON JS -->
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/config/roles.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    <script src="../../common/js/ui/layout.js"></script>
+    <script src="../../common/js/ui/toast.js"></script>
+
+    <!-- SA JS -->
+    <script src="../js/dashboard.js"></script>
+
+</body>
+
+</html>

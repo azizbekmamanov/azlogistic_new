@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Buyurtmalar | Kuryer App</title>
+    
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../css/courier.css">
+
+    <style>
+        /* Tablar uchun maxsus stil */
+        .courier-tabs {
+            display: flex;
+            background: #fff;
+            padding: 5px;
+            margin: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .c-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #64748b;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .c-tab.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 2px 5px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Order Card */
+        .job-card {
+            background: #fff;
+            margin: 0 1rem 1rem 1rem;
+            padding: 1.25rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            border: 1px solid #f1f5f9;
+        }
+        .job-price { font-size: 1.1rem; font-weight: 700; color: var(--primary-color); }
+        .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+        .dot-green { background: #4ade80; }
+        .dot-red { background: #f87171; }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <h2 style="font-weight: 700; font-size: 1.2rem;">Buyurtmalar</h2>
+        <div style="width: 40px;"></div>
+    </header>
+
+    <div class="courier-tabs">
+        <div id="tab-new" class="c-tab active" onclick="switchTab('new')">Yangi</div>
+        <div id="tab-history" class="c-tab" onclick="switchTab('history')">Tarix</div>
+    </div>
+
+    <div id="jobs-container" style="padding-bottom: 100px;">
+        <div style="text-align: center; padding: 2rem; color: #94a3b8;">Yuklanmoqda...</div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">🏠</span><span>Asosiy</span>
+        </a>
+        <a href="jobs.html" class="nav-item active">
+            <span class="nav-icon">📋</span><span>Buyurtmalar</span>
+        </a>
+        <a href="earnings.html" class="nav-item">
+            <span class="nav-icon">💰</span><span>Balans</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <span class="nav-icon">👤</span><span>Profil</span>
+        </a>
+    </nav>
+
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    
+    <script src="../js/jobs.js"></script>
+
+</body>
+</html>

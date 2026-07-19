@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Balans | Kuryer App</title>
+    
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../css/courier.css">
+
+    <style>
+        /* Balans Kartasi (Bank kartasiga o'xshash) */
+        .balance-card {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin: 1rem;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Orqa fondagi bezak */
+        .balance-card::before {
+            content: ''; position: absolute; top: -50px; right: -50px;
+            width: 150px; height: 150px; background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .balance-label { font-size: 0.9rem; opacity: 0.8; margin-bottom: 5px; display: block; }
+        .balance-amount { font-size: 2.2rem; font-weight: 800; }
+        
+        .withdraw-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white; padding: 8px 16px; border-radius: 8px;
+            font-size: 0.85rem; font-weight: 600; cursor: pointer;
+            margin-top: 15px; backdrop-filter: blur(5px);
+        }
+
+        /* Tarix Ro'yxati */
+        .history-section {
+            background: white;
+            border-radius: 20px 20px 0 0;
+            padding: 1.5rem;
+            min-height: calc(100vh - 280px);
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.03);
+        }
+
+        .history-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 0; border-bottom: 1px solid #f1f5f9;
+        }
+        .history-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: #f1f5f9; display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; margin-right: 12px;
+        }
+        
+        .amount-plus { color: var(--success-color); font-weight: 700; }
+        .amount-minus { color: var(--danger-color); font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <header class="app-header">
+        <h2 style="font-weight: 700; font-size: 1.2rem;">Mening Balansim</h2>
+        <div style="width: 24px;"></div>
+    </header>
+
+    <div class="balance-card">
+        <span class="balance-label">Umumiy hisob</span>
+        <div class="balance-amount">450 000 so'm</div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="font-size: 0.8rem; opacity: 0.9;">Bugun: +65 000</div>
+            <button class="withdraw-btn" onclick="openWithdrawModal()">Pulni yechish</button>
+        </div>
+    </div>
+
+    <div class="history-section">
+        <h3 style="font-weight: 700; margin-bottom: 15px; color: #1e293b;">Oxirgi harakatlar</h3>
+        
+        <div id="transactions-list" style="padding-bottom: 100px;">
+            <div style="text-align: center; color: #94a3b8; padding: 20px;">Yuklanmoqda...</div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">🏠</span><span>Asosiy</span>
+        </a>
+        <a href="jobs.html" class="nav-item">
+            <span class="nav-icon">📋</span><span>Buyurtmalar</span>
+        </a>
+        <a href="earnings.html" class="nav-item active">
+            <span class="nav-icon">💰</span><span>Balans</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <span class="nav-icon">👤</span><span>Profil</span>
+        </a>
+    </nav>
+
+    <div id="modal-overlay" class="modal-overlay" onclick="closeModal()"></div>
+    
+    <div id="withdraw-modal" class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        
+        <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; text-align: center;">Mablag'ni yechib olish</h3>
+        
+        <div class="form-group" style="margin-bottom: 1rem;">
+            <label style="font-size: 0.9rem; color: #64748b; margin-bottom: 5px; display: block;">Karta raqami</label>
+            <div style="background: #f1f5f9; padding: 12px; border-radius: 10px; display: flex; align-items: center;">
+                <span style="font-size: 1.2rem; margin-right: 10px;">💳</span>
+                <input type="text" value="8600 **** **** 1234" readonly style="background: transparent; border: none; width: 100%; font-weight: 600; color: #334155;">
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label style="font-size: 0.9rem; color: #64748b; margin-bottom: 5px; display: block;">Summa (so'm)</label>
+            <input type="number" id="withdraw-amount" placeholder="Min: 10 000" class="modal-input">
+            <div style="text-align: right; margin-top: 5px;">
+                <span style="font-size: 0.8rem; color: var(--primary-color); font-weight: 600; cursor: pointer;" onclick="setMaxAmount()">Hammasini yechish</span>
+            </div>
+        </div>
+
+        <button class="btn btn-primary w-full" style="padding: 15px; border-radius: 12px; font-size: 1rem;" onclick="processWithdraw()">
+            Tasdiqlash
+        </button>
+    </div>
+
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    
+    <script src="../js/earnings.js"></script>
+
+</body>
+</html>

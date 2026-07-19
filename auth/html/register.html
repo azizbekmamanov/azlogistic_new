@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan o'tish | Logistics Pro</title>
+    
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    
+    <style>
+        body {
+            background: #f8fafc;
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100vh; padding: 20px;
+        }
+        
+        .auth-card {
+            background: white; padding: 2rem;
+            border-radius: 20px; width: 100%; max-width: 450px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .auth-title {
+            font-size: 1.5rem; font-weight: 800; color: var(--primary-color);
+            margin-bottom: 0.5rem; text-align: center;
+        }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-label { display: block; font-size: 0.9rem; color: #64748b; margin-bottom: 5px; font-weight: 500; }
+        
+        .auth-input {
+            width: 100%; padding: 12px;
+            border: 1px solid #e2e8f0; border-radius: 10px;
+            font-size: 1rem; outline: none; transition: 0.2s;
+            background: #f8fafc;
+        }
+        .auth-input:focus { border-color: var(--primary-color); background: #fff; }
+
+        /* Rasm yuklash joyi */
+        .photo-upload {
+            border: 2px dashed #cbd5e1; border-radius: 12px;
+            padding: 15px; text-align: center; cursor: pointer;
+            transition: 0.2s; background: #f8fafc;
+        }
+        .photo-upload:hover { border-color: var(--primary-color); background: #eff6ff; }
+        
+        .preview-img {
+            width: 100px; height: 100px; border-radius: 50%; object-fit: cover;
+            margin-top: 10px; display: none; border: 3px solid var(--primary-color);
+        }
+
+        .btn-primary {
+            width: 100%; padding: 15px; background: var(--primary-color);
+            color: white; border: none; border-radius: 12px;
+            font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-card">
+        <div class="auth-title">Kuryer bo'lib qo'shiling</div>
+        <p style="text-align: center; color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem;">
+            Ishlash uchun shaxsiy ma'lumotlarni kiriting
+        </p>
+
+        <form onsubmit="handleRegister(event)">
+            
+            <div class="form-group">
+                <label class="form-label">To'liq ismingiz (F.I.Sh)</label>
+                <input type="text" id="reg-name" class="auth-input" placeholder="Azizbek Rahimov" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Telefon raqam</label>
+                <input type="tel" id="reg-phone" class="auth-input" placeholder="+998 90 123 45 67" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Pasport Seriya va Raqam <span style="color:red">*</span></label>
+                <input type="text" id="reg-passport" class="auth-input" placeholder="AA 1234567" required style="text-transform: uppercase;">
+                <div style="font-size: 0.75rem; color: #ef4444; margin-top: 3px;">
+                    ⚠ Xavfsizlik xizmati uchun talab qilinadi
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Tug'ilgan sana <span style="color:red">*</span></label>
+                <input type="date" id="reg-birthdate" class="auth-input" required>
+                <div id="age-error" style="font-size: 0.75rem; color: #ef4444; margin-top: 3px; display: none;">
+                    ⚠ Kuryer kamida 18 yosh bo'lishi shart!
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">O'zingizni rasmingiz <span style="color:red">*</span></label>
+                <div class="photo-upload" onclick="document.getElementById('reg-photo').click()">
+                    <span id="upload-text">Rasm yuklash uchun bosing</span>
+                    <img id="photo-preview" class="preview-img">
+                </div>
+                <input type="file" id="reg-photo" accept="image/*" style="display: none;" onchange="previewFile()" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Yangi parol o'ylab toping</label>
+                <input type="password" id="reg-password" class="auth-input" placeholder="******" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Ro'yxatdan o'tish</button>
+            
+            <div style="text-align: center; margin-top: 15px; font-size: 0.9rem;">
+                Hisobingiz bormi? <a href="login.html" style="color: var(--primary-color); font-weight: 600;">Kirish</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="../../js/auth/register.js"></script>
+
+</body>
+</html>

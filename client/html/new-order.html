@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<title>Yangi buyurtma | AzLogistic</title>
+
+	<!-- COMMON CSS -->
+	<link rel="stylesheet" href="../../common/css/reset.css">
+	<link rel="stylesheet" href="../../common/css/tokens.css">
+	<link rel="stylesheet" href="../../common/css/base.css">
+
+	<!-- CLIENT CSS -->
+	<link rel="stylesheet" href="../css/client.css">
+</head>
+
+<body class="client">
+
+	<!-- Mobile Header -->
+	<header class="client-header">
+		<div class="greeting">
+			<h1>Yangi buyurtma</h1>
+			<p>Ma'lumotlarni to'ldiring</p>
+		</div>
+		<div class="header-actions">
+			<button class="icon-btn" onclick="window.location.href='notifications.html'">
+				<span>🔔</span>
+			</button>
+		</div>
+	</header>
+
+	<!-- Main Content -->
+	<main class="client-new-order">
+
+		<!-- Back Button -->
+		<div class="client-new-order-header">
+			<button class="icon-btn" onclick="history.back()" style="background: #f1f5f9;">←</button>
+			<h2>Yangi buyurtma</h2>
+		</div>
+
+		<!-- Order Form -->
+		<form id="new-order-form" class="client-order-form" novalidate>
+			<div class="client-form-grid">
+
+				<!-- Qayerdan -->
+				<div class="client-form-group">
+					<label for="pickup-address">📍 Qayerdan</label>
+					<input type="text" id="pickup-address" class="client-form-control"
+						placeholder="Masalan: Chilonzor 5, 17-uy" required>
+					<small class="client-error-message" id="pickup-address-error"></small>
+					<button type="button" class="btn-sm" style="margin-top: 0.5rem;"
+						onclick="openAddressModal('pickup')">
+						📋 Manzillarimdan tanlash
+					</button>
+				</div>
+
+				<!-- Yuboruvchi telefoni -->
+				<div class="client-form-group">
+					<label for="pickup-phone">📞 Yuboruvchi telefoni</label>
+					<input type="tel" id="pickup-phone" class="client-form-control" placeholder="+998 90 123 45 67"
+						required>
+					<small class="client-error-message" id="pickup-phone-error"></small>
+				</div>
+
+				<!-- Qayerga -->
+				<div class="client-form-group">
+					<label for="delivery-address">🏁 Qayerga</label>
+					<input type="text" id="delivery-address" class="client-form-control"
+						placeholder="Masalan: Yunusobod 19, 24-uy" required>
+					<small class="client-error-message" id="delivery-address-error"></small>
+					<button type="button" class="btn-sm" style="margin-top: 0.5rem;"
+						onclick="openAddressModal('delivery')">
+						📋 Manzillarimdan tanlash
+					</button>
+				</div>
+
+				<!-- Qabul qiluvchi telefoni -->
+				<div class="client-form-group">
+					<label for="delivery-phone">📞 Qabul qiluvchi telefoni</label>
+					<input type="tel" id="delivery-phone" class="client-form-control" placeholder="+998 91 234 56 78"
+						required>
+					<small class="client-error-message" id="delivery-phone-error"></small>
+				</div>
+
+				<!-- Yuk turi -->
+				<div class="client-form-group">
+					<label for="cargo-type">📦 Yuk turi</label>
+					<select id="cargo-type" class="client-form-control" required>
+						<option value="">Tanlang</option>
+						<option value="Hujjat">Hujjat</option>
+						<option value="Kichik quti">Kichik quti (5kg gacha)</option>
+						<option value="O'rta quti">O'rta quti (15kg gacha)</option>
+						<option value="Katta quti">Katta quti (30kg gacha)</option>
+						<option value="Maxsus">Maxsus yuk</option>
+					</select>
+					<small class="client-error-message" id="cargo-type-error"></small>
+				</div>
+
+				<!-- Og'irligi -->
+				<div class="client-form-group">
+					<label for="cargo-weight">⚖️ Og'irligi (kg)</label>
+					<input type="number" id="cargo-weight" class="client-form-control" placeholder="2.5" min="0.1"
+						step="0.1" required>
+					<small class="client-error-message" id="cargo-weight-error"></small>
+				</div>
+
+				<!-- E'lon qilingan qiymat -->
+				<div class="client-form-group">
+					<label for="declared-value">💰 E'lon qilingan qiymat</label>
+					<input type="number" id="declared-value" class="client-form-control" placeholder="100 000 so'm"
+						min="0" step="1000">
+					<small class="client-error-message" id="declared-value-error"></small>
+				</div>
+
+				<!-- Izoh -->
+				<div class="client-form-group">
+					<label for="comment">📝 Izoh (ixtiyoriy)</label>
+					<input type="text" id="comment" class="client-form-control" placeholder="Qo'shimcha ma'lumot">
+				</div>
+
+			</div>
+
+			<!-- Narx va yaratish tugmasi -->
+			<div class="client-price-section">
+				<div class="client-estimated-price">
+					Taxminiy yetkazish narxi:
+					<b id="estimated-price">15 000 so'm</b>
+				</div>
+				<button type="submit" class="client-submit-btn" id="submit-btn">
+					✅ Buyurtmani yaratish
+				</button>
+			</div>
+		</form>
+
+		<!-- Quick Info -->
+		<div
+			style="margin-top: 1rem; padding: 1rem; background: #f8fafc; border-radius: 12px; font-size: 0.85rem; color: #64748b;">
+			<span>⏱️ Yetkazish vaqti: 30-60 daqiqa</span>
+			<span style="margin-left: 1rem;">💳 To'lov: Naqd / Click / Payme</span>
+		</div>
+
+	</main>
+
+	<!-- Bottom Navigation -->
+	<nav class="client-bottom-nav">
+		<a href="index.html" class="client-nav-item">
+			<span class="client-nav-icon">🏠</span>
+			<span>Bosh</span>
+		</a>
+		<a href="orders.html" class="client-nav-item">
+			<span class="client-nav-icon">📦</span>
+			<span>Buyurtmalar</span>
+		</a>
+		<a href="new-order.html" class="client-nav-item active">
+			<span class="client-nav-icon">➕</span>
+			<span>Yangi</span>
+		</a>
+		<a href="support.html" class="client-nav-item">
+			<span class="client-nav-icon">💬</span>
+			<span>Yordam</span>
+		</a>
+		<a href="profile.html" class="client-nav-item">
+			<span class="client-nav-icon">👤</span>
+			<span>Profil</span>
+		</a>
+	</nav>
+
+	<!-- Address Modal (will be populated by JS) -->
+	<div class="client-address-modal" id="address-modal">
+		<div class="client-address-sheet">
+			<div class="sheet-handle"></div>
+			<h3 style="margin-bottom: 1rem;">Manzillarim</h3>
+			<div id="address-list"></div>
+			<button type="button" class="btn-secondary" style="width: 100%; margin-top: 1rem;"
+				onclick="closeAddressModal()">
+				Yopish
+			</button>
+		</div>
+	</div>
+
+	<!-- COMMON JS -->
+	<script src="../../common/js/config/env.js"></script>
+	<script src="../../common/js/config/roles.js"></script>
+	<script src="../../common/js/core/auth.js"></script>
+	<script src="../../common/js/ui/toast.js"></script>
+
+	<!-- CLIENT JS -->
+	<script src="../js/new-order.js"></script>
+
+</body>
+
+</html>

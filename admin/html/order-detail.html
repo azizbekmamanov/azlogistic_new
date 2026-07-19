@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyurtma Tafsilotlari | Logistics Pro</title>
+    
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../../common/css/layouts.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    
+    <style>
+        /* Faqat shu sahifa uchun maxsus stillar */
+        .route-visual {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .route-line { 
+            flex: 1; height: 3px; background: #cbd5e1; 
+            position: relative; margin: 0 1.5rem; top: -10px;
+        }
+        .route-line::after { 
+            content: '🚚'; position: absolute; top: -20px; left: 50%; 
+            transform: translateX(-50%); font-size: 1.5rem; 
+        }
+        
+        .point-dot { 
+            width: 16px; height: 16px; border-radius: 50%; 
+            display: inline-block; margin-bottom: 0.5rem; 
+            border: 3px solid #fff; box-shadow: 0 0 0 2px #cbd5e1; 
+        }
+        .dot-start { background: var(--primary-color); box-shadow: 0 0 0 2px var(--primary-color); }
+        .dot-end { background: var(--success-color); box-shadow: 0 0 0 2px var(--success-color); }
+
+        .control-panel {
+            background: #fff; padding: 1.5rem; border-radius: 12px;
+            border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="main-content">
+        <div class="content-wrapper">
+            
+            <div class="d-flex justify-between items-center mb-4">
+                <div class="d-flex items-center" style="gap: 1rem;">
+                    <a href="orders.html" class="btn btn-outline">← Orqaga</a>
+                    <h2 style="font-size: 1.25rem; font-weight: 700;">Buyurtma <span id="order-id">...</span></h2>
+                    <span id="order-status" class="badge">Yuklanmoqda...</span>
+                </div>
+                <div class="d-flex" style="gap: 10px;">
+                    <button class="btn btn-outline" style="color: #dc2626; border-color: #dc2626;">Bekor qilish</button>
+                    <button class="btn btn-primary" onclick="saveChanges()">Saqlash</button>
+                </div>
+            </div>
+
+            <div class="dashboard-main-grid">
+                
+                <div>
+                    <div class="card mb-4">
+                        <h3 class="stat-label">Marshrut</h3>
+                        <div class="route-visual">
+                            <div style="text-align: center; min-width: 100px;">
+                                <div class="point-dot dot-start"></div>
+                                <div style="font-weight: 700; color: var(--primary-color);" id="from-address">...</div>
+                                <div class="text-muted text-sm">Yuboruvchi</div>
+                            </div>
+                            
+                            <div class="route-line"></div>
+                            
+                            <div style="text-align: center; min-width: 100px;">
+                                <div class="point-dot dot-end"></div>
+                                <div style="font-weight: 700; color: var(--success-color);" id="to-address">...</div>
+                                <div class="text-muted text-sm">Qabul qiluvchi</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="gap: 1.5rem;">
+                        <div class="card">
+                            <h3 class="stat-label">Mijoz</h3>
+                            <div class="d-flex items-center mb-4">
+                                <div class="table-avatar" style="margin-right: 15px;">A</div>
+                                <div>
+                                    <div style="font-weight: 600; font-size: 1.1rem;" id="client-name">...</div>
+                                    <div class="text-muted" id="client-phone">...</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline w-full btn-sm">📞 Qo'ng'iroq qilish</button>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="stat-label">Yuk tafsilotlari</h3>
+                            <div class="d-flex justify-between mb-2">
+                                <span class="text-muted">Og'irligi:</span>
+                                <span style="font-weight: 600;">5.2 kg</span>
+                            </div>
+                            <div class="d-flex justify-between mb-2">
+                                <span class="text-muted">Turi:</span>
+                                <span style="font-weight: 600;">Texnika (Kompьyuter)</span>
+                            </div>
+                            <hr style="border: 0; border-top: 1px solid #eee; margin: 10px 0;">
+                            <div class="d-flex justify-between">
+                                <span class="text-muted">Yetkazib berish narxi:</span>
+                                <span style="font-weight: 700; color: var(--primary-color); font-size: 1.1rem;" id="order-price">...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-panel">
+                    <h3 class="stat-label mb-4" style="font-size: 1rem;">Boshqaruv Paneli</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Kuryer biriktirish</label>
+                        <select class="form-control" id="courier-select">
+                            <option value="">-- Tanlanmagan --</option>
+                            <option value="1">Azizbek Rahimov (Nexia 3)</option>
+                            <option value="2">Sardor Kamilov (Spark)</option>
+                            <option value="3">Jasur Bek (Cobalt)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Statusni o'zgartirish</label>
+                        <select class="form-control" id="status-select">
+                            <option value="new">🆕 Yangi</option>
+                            <option value="active">🚚 Yo'lda</option>
+                            <option value="completed">✅ Yetkazildi</option>
+                            <option value="canceled">🚫 Bekor qilindi</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Admin izohi</label>
+                        <textarea class="form-control" rows="4" placeholder="Masalan: Mijoz 18:00 dan keyin bo'ladi..."></textarea>
+                    </div>
+
+                    <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 1.5rem 0;">
+                    
+                    <div class="text-sm text-muted">
+                        Buyurtma sanasi: <span style="color: #334155; font-weight: 500;">15.02.2026 14:30</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/config/roles.js"></script>
+    <script src="../../common/js/core/api.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    
+    <script src="../../common/js/ui/layout.js"></script>
+    <script src="../../common/js/ui/toast.js"></script>
+    <script src="../../common/js/ui/topbar.js"></script>
+    
+    <script src="../js/order-detail.js"></script>
+
+</body>
+</html>

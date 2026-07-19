@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kuryer App | Logistics Pro</title>
+    
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../css/courier.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Xush kelibsiz,</div>
+            <h2 style="font-weight: 700; font-size: 1.2rem;">Azizbek</h2>
+        </div>
+        <div class="courier-status-box">
+            <span id="status-text" style="font-size: 0.85rem; font-weight: 600; color: var(--success-color);">Online</span>
+            <label class="switch">
+                <input type="checkbox" id="status-toggle" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+    </header>
+
+    <div class="stats-row">
+        <div class="app-card">
+            <span class="big-number" style="color: var(--primary-color);">450k</span>
+            <span class="small-label">Bugungi hisob</span>
+        </div>
+        <div class="app-card">
+            <span class="big-number">12</span>
+            <span class="small-label">Buyurtmalar</span>
+        </div>
+    </div>
+
+    <h3 style="padding: 0 1rem; margin-bottom: 10px; font-size: 1rem; font-weight: 700; color: #64748b;">Joriy Vazifa</h3>
+    
+    <div class="active-task-card" onclick="window.location.href='job-detail.html'">
+        <div class="task-header">
+            <span style="background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem;">📦 #ORD-7782</span>
+            <span style="color: #4ade80; font-weight: 600; font-size: 0.9rem;">25 000 so'm</span>
+        </div>
+        <div class="task-route">
+            <div class="route-stop start">
+                <div style="font-size: 0.9rem; font-weight: 600;">Chilonzor, 19-kvartal</div>
+                <div style="font-size: 0.75rem; opacity: 0.7;">Restoran "Bon Appetit"</div>
+            </div>
+            <div class="route-stop end">
+                <div style="font-size: 0.9rem; font-weight: 600;">Yunusobod, 4-mavze</div>
+                <div style="font-size: 0.75rem; opacity: 0.7;">Mijoz: Akmal Tursunov</div>
+            </div>
+        </div>
+        <div style="margin-top: 1.5rem; text-align: right;">
+            <span style="font-size: 0.85rem; border-bottom: 1px solid white;">Batafsil ko'rish →</span>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            <span>Asosiy</span>
+        </a>
+        <a href="jobs.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            <span>Buyurtmalar</span>
+        </a>
+        <a href="earnings.html" class="nav-item">
+            <span class="nav-icon">💰</span>
+            <span>Balans</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <span class="nav-icon">👤</span>
+            <span>Profil</span>
+        </a>
+    </nav>
+
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    <script src="../../common/js/core/guard.js"></script>
+    
+    <script>
+        if (localStorage.getItem('role') !== 'courier') {
+            window.location.replace('../../auth/html/login.html');
+        }
+        // Oddiy logika: Statusni o'zgartirish
+        const toggle = document.getElementById('status-toggle');
+        const text = document.getElementById('status-text');
+
+        toggle.addEventListener('change', (e) => {
+            if(e.target.checked) {
+                text.textContent = "Online";
+                text.style.color = "var(--success-color)";
+            } else {
+                text.textContent = "Offline";
+                text.style.color = "var(--text-muted)";
+            }
+        });
+    </script>
+
+</body>
+</html>

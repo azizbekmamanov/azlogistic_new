@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Buyurtma tafsilotlari | AzLogistic</title>
+
+    <!-- COMMON CSS -->
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+
+    <!-- CLIENT CSS -->
+    <link rel="stylesheet" href="../css/client.css">
+</head>
+
+<body class="client">
+
+    <!-- Mobile Header -->
+    <header class="client-header">
+        <div class="greeting">
+            <h1>Buyurtma tafsilotlari</h1>
+            <p id="order-subtitle">#ORD-1248</p>
+        </div>
+        <div class="header-actions">
+            <button class="icon-btn" onclick="window.location.href='notifications.html'">
+                <span>🔔</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="client-order-detail">
+
+        <!-- Order Header -->
+        <div class="client-order-header">
+            <div class="client-order-header-left">
+                <button class="icon-btn" onclick="history.back()" style="background: #f1f5f9;">←</button>
+                <div>
+                    <h2>Buyurtma <span id="order-id-display">#ORD-1248</span></h2>
+                    <div class="client-order-id">ID: <span id="order-id">1248</span></div>
+                </div>
+                <span id="order-status-badge" class="client-order-badge client-order-badge-active">Faol</span>
+            </div>
+
+            <button class="client-pdf-btn" id="download-pdf-btn">
+                📥 Chekni yuklash
+            </button>
+        </div>
+
+        <!-- Order Grid -->
+        <div class="client-order-grid">
+
+            <!-- Left Column -->
+            <div class="client-order-left">
+
+                <!-- Yo'nalish -->
+                <div class="client-order-card">
+                    <h3 class="client-section-title">
+                        <span>📍</span> Yo'nalish
+                    </h3>
+                    <div class="client-route-info">
+                        <div class="client-route-point">
+                            <div class="client-point-dot start"></div>
+                            <div class="client-point-details">
+                                <div class="client-point-label">Yuboruvchi</div>
+                                <div class="client-point-address" id="sender-address">Chilonzor 5, 17-uy</div>
+                                <div class="client-point-phone" id="sender-phone">+998 90 123 45 67</div>
+                            </div>
+                        </div>
+                        <div class="client-route-line"></div>
+                        <div class="client-route-point">
+                            <div class="client-point-dot end"></div>
+                            <div class="client-point-details">
+                                <div class="client-point-label">Qabul qiluvchi</div>
+                                <div class="client-point-address" id="receiver-address">Yunusobod 19, 24-uy</div>
+                                <div class="client-point-phone" id="receiver-phone">+998 91 234 56 78</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yuk ma'lumotlari -->
+                <div class="client-order-card">
+                    <h3 class="client-section-title">
+                        <span>📦</span> Yuk ma'lumotlari
+                    </h3>
+                    <div class="client-cargo-grid">
+                        <div class="client-cargo-item">
+                            <div class="client-cargo-label">Yuk turi</div>
+                            <div class="client-cargo-value" id="cargo-type">Kichik quti</div>
+                        </div>
+                        <div class="client-cargo-item">
+                            <div class="client-cargo-label">Og'irligi</div>
+                            <div class="client-cargo-value" id="cargo-weight">2.5 kg</div>
+                        </div>
+                        <div class="client-cargo-item">
+                            <div class="client-cargo-label">Narxi</div>
+                            <div class="client-cargo-value price" id="order-price">35 000 so'm</div>
+                        </div>
+                        <div class="client-cargo-item">
+                            <div class="client-cargo-label">To'lov turi</div>
+                            <div class="client-cargo-value" id="payment-type">Naqd</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Qo'shimcha ma'lumotlar -->
+                <div class="client-order-card" id="additional-info" style="display: none;">
+                    <h3 class="client-section-title">
+                        <span>📝</span> Qo'shimcha
+                    </h3>
+                    <div id="order-comment" class="client-cargo-item" style="width: 100%;">
+                        <!-- Izoh JS orqali qo'shiladi -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column -->
+            <div class="client-order-right">
+
+                <!-- Harakatlar tarixi -->
+                <div class="client-order-card">
+                    <h3 class="client-section-title">
+                        <span>🕒</span> Harakatlar tarixi
+                    </h3>
+                    <div class="client-timeline" id="timeline-container">
+                        <!-- JS orqali to'ldiriladi -->
+                        <div class="client-loading-state">Yuklanmoqda...</div>
+                    </div>
+                </div>
+
+                <!-- Kuryer ma'lumotlari -->
+                <div class="client-order-card client-hidden" id="courier-card">
+                    <h3 class="client-section-title">
+                        <span>🛵</span> Kuryer
+                    </h3>
+                    <div class="client-courier-card">
+                        <div class="client-courier-avatar">🛵</div>
+                        <div class="client-courier-info">
+                            <div class="client-courier-name" id="courier-name">Azizbek</div>
+                            <a href="tel:+998901234567" class="client-courier-phone" id="courier-phone">+998 90 123 45
+                                67</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yordam -->
+                <div class="client-order-card">
+                    <h3 class="client-section-title">
+                        <span>💬</span> Yordam kerakmi?
+                    </h3>
+                    <p style="color: var(--client-text-light); font-size: 0.9rem; margin-bottom: 1rem;">
+                        Buyurtma bo'yicha savollar bo'lsa, yordam xizmatiga murojaat qiling.
+                    </p>
+                    <a href="support.html" class="btn btn-outline"
+                        style="width: 100%; padding: 0.8rem; text-align: center; display: block;">
+                        💬 Yordam so'rash
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="client-bottom-nav">
+        <a href="index.html" class="client-nav-item">
+            <span class="client-nav-icon">🏠</span>
+            <span>Bosh</span>
+        </a>
+        <a href="orders.html" class="client-nav-item active">
+            <span class="client-nav-icon">📦</span>
+            <span>Buyurtmalar</span>
+        </a>
+        <a href="new-order.html" class="client-nav-item">
+            <span class="client-nav-icon">➕</span>
+            <span>Yangi</span>
+        </a>
+        <a href="support.html" class="client-nav-item">
+            <span class="client-nav-icon">💬</span>
+            <span>Yordam</span>
+        </a>
+        <a href="profile.html" class="client-nav-item">
+            <span class="client-nav-icon">👤</span>
+            <span>Profil</span>
+        </a>
+    </nav>
+
+    <!-- COMMON JS -->
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/config/roles.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    <script src="../../common/js/ui/toast.js"></script>
+
+    <!-- CLIENT JS -->
+    <script src="../js/order-detail.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vazifa Tafsiloti | Logistics Pro</title>
+    
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../css/courier.css">
+
+    <style>
+        /* Xarita o'rniga rasm */
+        .map-placeholder {
+            width: 100%; height: 300px;
+            background-color: #e2e8f0;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Google_Maps_Logo_2020.svg/1024px-Google_Maps_Logo_2020.svg.png');
+            background-size: cover; background-position: center;
+            position: fixed; top: 0; left: 0; z-index: 1;
+        }
+        
+        /* Pastki Panel (Sheet) */
+        .detail-card {
+            background: #fff;
+            border-radius: 24px 24px 0 0;
+            padding: 1.5rem;
+            position: relative;
+            z-index: 10;
+            margin-top: 240px; /* Xarita ko'rinishi uchun */
+            min-height: calc(100vh - 240px);
+            box-shadow: 0 -10px 20px rgba(0,0,0,0.05);
+            padding-bottom: 40px;
+        }
+
+        .handle-bar {
+            width: 40px; height: 5px; background: #e2e8f0;
+            border-radius: 10px; margin: 0 auto 20px auto;
+        }
+
+        /* Ma'lumotlar qatori */
+        .info-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 0; border-bottom: 1px solid #f1f5f9;
+        }
+        .info-label { color: #64748b; font-size: 0.9rem; }
+        .info-val { font-weight: 600; color: #1e293b; }
+
+        /* Katta tugmalar */
+        .action-btn {
+            width: 100%; padding: 16px; border-radius: 14px;
+            font-size: 1rem; font-weight: 700; border: none;
+            cursor: pointer; margin-top: 1rem; display: flex;
+            align-items: center; justify-content: center; gap: 8px;
+            transition: transform 0.1s;
+        }
+        .btn-call { background: #eff6ff; color: var(--primary-color); }
+        .btn-finish { 
+            background: var(--success-color); color: white; 
+            opacity: 0.5; pointer-events: none; /* Rasm yuklanmaguncha bosilmaydi */
+        }
+        .btn-finish.active { opacity: 1; pointer-events: auto; box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4); }
+
+        /* Rasm Yuklash Joyi (POD) */
+        .pod-upload-box {
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            background: #f8fafc;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .pod-upload-box:active { background: #e2e8f0; }
+        
+        .upload-icon { font-size: 2rem; display: block; margin-bottom: 5px; }
+        .upload-text { color: #64748b; font-size: 0.9rem; }
+        
+        /* Yashirin Input */
+        #pod-input { display: none; }
+        
+        /* Rasm yuklangandan keyin ko'rinishi */
+        #preview-image {
+            width: 100%; height: 100%; object-fit: cover;
+            position: absolute; top: 0; left: 0; display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <button onclick="history.back()" style="position: fixed; top: 15px; left: 15px; z-index: 20; width: 40px; height: 40px; border-radius: 50%; background: white; border: none; box-shadow: 0 2px 5px rgba(0,0,0,0.1); font-size: 1.2rem;">←</button>
+
+    <div class="map-placeholder"></div>
+
+    <div class="detail-card">
+        <div class="handle-bar"></div>
+        
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--primary-color);">25 000 so'm</h2>
+            <span class="badge" style="background: #f1f5f9; color: #64748b; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem;">Naqd pul</span>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                <div style="width: 20px; display: flex; flex-direction: column; align-items: center;">
+                    <div style="width: 12px; height: 12px; background: #4ade80; border-radius: 50%;"></div>
+                    <div style="width: 2px; flex: 1; background: #e2e8f0;"></div>
+                </div>
+                <div>
+                    <div style="font-weight: 600;">Chilonzor, 19-kvartal</div>
+                    <div style="font-size: 0.85rem; color: #64748b;">Restoran "Bon Appetit"</div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div style="width: 20px; display: flex; justify-content: center;">
+                    <div style="width: 12px; height: 12px; background: #f87171; border-radius: 50%;"></div>
+                </div>
+                <div>
+                    <div style="font-weight: 600;">Yunusobod, 4-mavze</div>
+                    <div style="font-size: 0.85rem; color: #64748b;">Mijoz: Akmal Tursunov</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Buyurtma ID</span>
+            <span class="info-val">#ORD-8891</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Mijoz Telefoni</span>
+            <span class="info-val">+998 90 123 45 67</span>
+        </div>
+
+        <button class="action-btn btn-call" onclick="window.location.href='tel:+998901234567'">
+            📞 Mijozga qo'ng'iroq
+        </button>
+
+        <hr style="border: 0; border-top: 1px solid #f1f5f9; margin: 1.5rem 0;">
+
+        <h3 style="font-weight: 700; margin-bottom: 10px;">Yetkazib berishni tasdiqlash</h3>
+        <p style="font-size: 0.85rem; color: #64748b;">Buyurtmani yakunlash uchun yukni rasmga oling.</p>
+
+        <div class="pod-upload-box" onclick="document.getElementById('pod-input').click()">
+            <img id="preview-image" src="" alt="Preview">
+            <div id="upload-placeholder">
+                <span class="upload-icon">📷</span>
+                <span class="upload-text">Rasmga olish uchun bosing</span>
+            </div>
+        </div>
+        
+        <input type="file" id="pod-input" accept="image/*" capture="environment">
+
+        <button id="finish-btn" class="action-btn btn-finish" onclick="finishOrder()">
+            ✅ Topshirdim (Yakunlash)
+        </button>
+
+    </div>
+
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    
+    <script src="../js/job-detail.js"></script>
+
+</body>
+</html>

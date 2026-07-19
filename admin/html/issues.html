@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muammolar boshqaruvi | AzLogistic</title>
+
+  <!-- Common CSS -->
+  <link rel="stylesheet" href="../../common/css/reset.css">
+  <link rel="stylesheet" href="../../common/css/tokens.css">
+  <link rel="stylesheet" href="../../common/css/base.css">
+  <link rel="stylesheet" href="../../common/css/layouts.css">
+
+  <!-- Admin CSS -->
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <!-- Guard (admin/sa bo‘lmasa login’ga qaytaradi) -->
+  <script src="../../common/js/core/guard.js"></script>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <header class="page-header d-flex justify-between items-center mb-4">
+        <div>
+          <h1 style="font-size:1.5rem; font-weight:800;">Tizimdagi Muammolar</h1>
+          <div class="text-muted" style="margin-top:6px;">Kuryer va mijozlardan kelgan murojaatlar</div>
+        </div>
+
+        <!-- mini stat -->
+        <span class="badge badge-active" id="pending-issues-count">0 ta yangi</span>
+      </header>
+
+      <section class="card">
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Kuryer / Mijoz</th>
+                <th>Muammo turi</th>
+                <th>Sana</th>
+                <th>Holati</th>
+                <th style="text-align:right;">Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="issues-list">
+              <tr>
+                <td colspan="6" class="text-muted">Yuklanmoqda...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Common JS -->
+  <script src="../../common/js/core/auth.js"></script>
+  <script src="../../common/js/ui/layout.js"></script>
+  <script src="../../common/js/ui/topbar.js"></script>
+
+  <!-- Services + Page JS -->
+  <script src="../../common/js/services/issue.service.js"></script>
+  <script src="../js/issues.js"></script>
+
+</body>
+</html>

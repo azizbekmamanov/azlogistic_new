@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Sozlamalar | AzLogistik</title>
+
+    <!-- COMMON CSS -->
+    <link rel="stylesheet" href="../../common/css/reset.css">
+    <link rel="stylesheet" href="../../common/css/tokens.css">
+    <link rel="stylesheet" href="../../common/css/base.css">
+    <link rel="stylesheet" href="../../common/css/layouts.css">
+    <link rel="stylesheet" href="../../common/css/components.css">
+
+    <!-- ADMIN CSS -->
+    <link rel="stylesheet" href="../css/admin.css">
+    
+    <style>
+        /* Layout.js ishlaganda kontent to'g'ri joylashishi uchun */
+        body { background-color: #f1f5f9; }
+        
+        .content-wrapper {
+            padding: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        
+        /* Menyu dizayni */
+        .settings-nav { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0;
+        }
+        
+        .settings-nav li { 
+            padding: 14px 20px; 
+            cursor: pointer; 
+            border-bottom: 1px solid #f1f5f9; 
+            color: #64748b; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            transition: all 0.2s;
+        }
+        
+        .settings-nav li:hover { 
+            background: #f8fafc; 
+            color: #0f172a; 
+            padding-left: 25px;
+        }
+        
+        .settings-nav li.active { 
+            background: #eff6ff; 
+            color: #2563eb; 
+            font-weight: 600; 
+            border-left: 4px solid #2563eb;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #1e293b;
+        }
+        
+        .form-control { 
+            width: 100%; 
+            padding: 12px 14px; 
+            border: 1px solid #cbd5e1; 
+            border-radius: 10px; 
+            font-size: 15px;
+            transition: border 0.2s;
+        }
+        
+        .form-control:focus {
+            border-color: #2563eb;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        
+        .form-control:disabled {
+            background: #f8fafc;
+            color: #64748b;
+        }
+        
+        .btn-primary { 
+            background: #2563eb; 
+            color: white; 
+            padding: 12px 28px; 
+            border-radius: 10px; 
+            border: none; 
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37,99,235,0.2);
+        }
+        
+        .avatar-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        #avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+        
+        .avatar-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            opacity: 0;
+            transition: 0.2s;
+            font-size: 24px;
+        }
+        
+        .avatar-container:hover .avatar-overlay {
+            opacity: 1;
+        }
+        
+        .avatar-container:hover #avatar-img {
+            border-color: #2563eb;
+        }
+        
+        #display-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 10px 0 5px;
+            color: #1e293b;
+        }
+        
+        .role-badge {
+            font-size: 0.8rem;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .section-title {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 12px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .note {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SIDEBAR -->
+    <div id="sidebar-container"></div>
+
+    <main class="main-content">
+        <!-- TOPBAR -->
+        <div id="topbar-container"></div>
+
+        <div class="content-wrapper">
+            <!-- Header -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h1 style="font-size: 1.8rem; font-weight: 700; color: #1e293b;">⚙️ Sozlamalar</h1>
+                <button class="btn-primary" onclick="saveSettings()">
+                    <span>💾</span> Saqlash
+                </button>
+            </div>
+
+            <!-- Settings Grid -->
+            <div class="settings-grid">
+                <!-- Left Sidebar -->
+                <aside class="card">
+                    <div style="padding: 30px 20px; text-align: center;">
+                        <div class="avatar-container" onclick="document.getElementById('avatar-input').click()">
+                            <img id="avatar-img" src="../../common/assets/img/placeholders/user.png" alt="Avatar">
+                            <div class="avatar-overlay">📷</div>
+                        </div>
+                        <input type="file" id="avatar-input" hidden accept="image/*" onchange="previewImage(event)">
+                        
+                        <h3 id="display-name">Admin User</h3>
+                        <span class="role-badge" id="display-role">ADMIN</span>
+                    </div>
+
+                    <ul class="settings-nav">
+                        <li class="active" onclick="showSection('general')">
+                            <span>👤</span> Asosiy ma'lumotlar
+                        </li>
+                        <li onclick="showSection('social')">
+                            <span>🌐</span> Ijtimoiy tarmoqlar
+                        </li>
+                        <li onclick="showSection('security')">
+                            <span>🔐</span> Xavfsizlik
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Right Content -->
+                <div class="card" style="padding: 30px;">
+                    
+                    <!-- SECTION 1: ASOSIY MA'LUMOTLAR -->
+                    <div id="section-general">
+                        <h3 class="section-title">👤 Shaxsiy ma'lumotlar</h3>
+                        
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Ism</label>
+                                <input type="text" id="inp-firstname" class="form-control" placeholder="Ismingiz">
+                            </div>
+                            <div class="form-group">
+                                <label>Familiya</label>
+                                <input type="text" id="inp-lastname" class="form-control" placeholder="Familiyangiz">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Telefon</label>
+                            <input type="text" id="inp-phone" class="form-control" value="+998 90 123 45 67" disabled>
+                            <div class="note">Telefon raqamni o'zgartirish uchun administratorga murojaat qiling</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="inp-email" class="form-control" placeholder="email@example.com" value="admin@azlogistik.uz">
+                            <div class="note">Xabarnomalar shu manzilga yuboriladi</div>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 2: IJTIMOIY TARMOQLAR -->
+                    <div id="section-social" style="display: none;">
+                        <h3 class="section-title">🌐 Ijtimoiy tarmoqlar</h3>
+                        
+                        <div class="form-group">
+                            <label>Telegram</label>
+                            <input type="text" id="inp-telegram" class="form-control" placeholder="@username" value="@admin_user">
+                            <div class="note">Bildirishnomalar uchun</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Instagram</label>
+                            <input type="text" id="inp-instagram" class="form-control" placeholder="@username" value="@azlogistik">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Facebook</label>
+                            <input type="text" id="inp-facebook" class="form-control" placeholder="username">
+                        </div>
+                    </div>
+
+                    <!-- SECTION 3: XAVFSIZLIK -->
+                    <div id="section-security" style="display: none;">
+                        <h3 class="section-title">🔐 Xavfsizlik</h3>
+                        
+                        <div class="form-group">
+                            <label>Eski parol</label>
+                            <input type="password" id="inp-old-password" class="form-control" placeholder="••••••••">
+                        </div>
+                        
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label>Yangi parol</label>
+                                <input type="password" id="inp-new-password" class="form-control" placeholder="••••••••">
+                            </div>
+                            <div class="form-group">
+                                <label>Takrorlang</label>
+                                <input type="password" id="inp-confirm-password" class="form-control" placeholder="••••••••">
+                            </div>
+                        </div>
+                        <div class="note">Parol kamida 8 belgi, 1 ta katta harf va 1 ta raqamdan iborat bo'lishi kerak</div>
+                        
+                        <div style="margin-top: 30px;">
+                            <button class="btn-primary" onclick="changePasswordOnly()" style="background: #64748b;">
+                                <span>🔄</span> Parolni yangilash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- COMMON JS -->
+    <script src="../../common/js/config/env.js"></script>
+    <script src="../../common/js/config/roles.js"></script>
+    <script src="../../common/js/core/auth.js"></script>
+    <script src="../../common/js/ui/layout.js"></script>
+    <script src="../../common/js/ui/topbar.js"></script>
+
+    <!-- PAGE JS -->
+    <script src="../js/settings.js"></script>
+</body>
+</html>
